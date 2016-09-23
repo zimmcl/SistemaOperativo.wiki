@@ -1,3 +1,5 @@
+<a href="https://travis-ci.org/zimmcl/SistemaOperativo"><img width="45" src="https://cdn.travis-ci.org/images/travis-mascot-150-3791701416eeee8479e23fe4bb7edf4f.png"></a>
+
 |<h6 align=center>Índice</H6>|
 |:--|
 |[1. Introducción](#1)|
