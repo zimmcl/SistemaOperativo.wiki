@@ -3,21 +3,21 @@
 
 **Trabajo Práctico 1** 
 * [[EnunciadoTp1]]
-* [[ConclusionesTp1]]
+* [[InformeTp1]]
 
 --
 **Trabajo Práctico 2** 
 * [[EnunciadoTp2]]
-* [[ConclusionesTp2]]
+* [[InformeTp2]]
 
 --
 **Trabajo Práctico 3** 
 * [[EnunciadoTp3]]
-* [[ConclusionesTp3]]
+* [[InformeTp3]]
 
 --
 **Trabajo Práctico 4** 
 * [[EnunciadoTp4]]
-* [[ConclusionesTp4]]
+* [[InformeTp4]]
 
 ---
