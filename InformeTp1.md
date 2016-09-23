@@ -39,7 +39,7 @@ En este archivo se encuentran listados linea por linea, los diferentes sistemas 
 
 ####Salida por terminal
 <p align="center">
-<img src="http://s14.postimg.org/a301mzp5t/ksamp.jpg"</p>
+<img src="http://s10.postimg.org/4mrmld24p/ksamp.jpg"</p>
 
 --
 
@@ -62,7 +62,7 @@ La línea `ctxt` del archivo `stat` nos ofrece la cantidad de cambios de context
  
 ####Salida por terminal
 <p align="center">
-<img src="http://s11.postimg.org/lblu0n8j7/ksamp_S.jpg"</p>
+<img src="http://s14.postimg.org/xxhdwhlnl/ksamp_S.jpg"</p>
   
 --
 
@@ -85,7 +85,7 @@ Aquí obtendremos el promedio de carga por minuto del sistema.
 
 ####Salida por terminal
 <p align="center">
-<img src="http://s9.postimg.org/u2opczmov/ksamp_L.jpg"</p>
+<img src="http://s21.postimg.org/6veb7uvjb/ksamp_L.jpg"</p>
 
 --
 
