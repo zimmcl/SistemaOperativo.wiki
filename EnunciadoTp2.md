@@ -112,53 +112,45 @@ Como ejemplo podemos recolectar estadísticas sobre un header del código fuente
 
 ##Tuberías (pipes)
 
-Las tuberías o pipes son el principal mecanismo de Comunicación entre Procesos (IPC) para sistemas
-UNIX. Una tubería se compone de dos puntas, una entrada y una salida, cada una conectada a un proceso.
-Las puntas de una tubería son un par de file descriptors, uno para escribir y el otro para leer. Un pipe es
-básicamente un buffer FIFO, donde tenemos un productor, sobre el write-end y un consumidor sobre
-el read-end. Como sabemos que todas las colas que se encuentran en el sistema operativo son acotadas
-(memoria finita), además de tener un read bloqueante cuando no hay datos para consumir, tenemos un
-send bloqueante cuando la capacidad del buffer está excedida.
-El shell provee la funcionalidad de un pipe a través del operador '|', denominado justamente pipe, el cual
-conecta la salida estandar del proceso lanzado por el comando de la izquierda del pipe, con la entrada
-estandar del proceso que se genera con el comando a la derecha del símbolo de tubería.
-Las tuberías se pueden componer secuencialmente para generar una linea de producción de datos, el cual
-es un estilo arquitectural denominado pipes&filters.
-Estos ejemplos cuentan cuantas veces Juan ingresó al sistema, los pids (process identifiers) de todos los
-mozillas, y el listado ordenado de mayor a menor de todos los usuarios del sistema que tienen bash.
-[juan@hal juan]$ last juan | wc -l
-[juan@hal juan]$ ps aux | grep mozilla-bin
-[juan@hal juan]$ grep bash /etc/passwd | cut -d ":" -f 1 | sort -r
-Ejercicio
+<p align="justify">Las tuberías o pipes son el principal mecanismo de Comunicación entre Procesos (IPC) para sistemas UNIX. Una tubería se compone de dos puntas, una entrada y una salida, cada una conectada a un proceso.
+Las puntas de una tubería son un par de <i>file descriptors</i>, uno para escribir y el otro para leer. Un pipe es básicamente un buffer FIFO, donde tenemos un <b>productor</b>, sobre el <i>write-end</i> y un <b>consumidor</b> sobre el <i>read-end</i>. Como sabemos que todas las colas que se encuentran en el sistema operativo son acotadas (memoria finita), además de tener un read bloqueante cuando no hay datos para consumir, tenemos un send bloqueante cuando la capacidad del buffer está excedida.
+El shell provee la funcionalidad de un pipe a través del operador |, denominado justamente pipe, el cual conecta la salida estandar del proceso lanzado por el comando de la izquierda del pipe, con la entrada estandar del proceso que se genera con el comando a la derecha del símbolo de tubería.
+Las tuberías se pueden componer secuencialmente para generar una <i>linea de producción de datos</i>, el cual es un estilo arquitectural denominado <i>pipes&filters</i>.
+Estos ejemplos cuentan cuantas veces Juan ingresó al sistema, los pids (process identifiers) de todos los mozillas, y el listado ordenado de mayor a menor de todos los usuarios del sistema que tienen bash.</p>   
+
+>[juan@hal juan]$ last juan | wc -l   
+[juan@hal juan]$ ps aux | grep mozilla-bin   
+[juan@hal juan]$ grep bash /etc/passwd | cut -d ":" -f 1 | sort -r   
+
+###Ejercicio | [Respuestas]()
+
 1. Los pipes existen en el filesystem mientras dura el comando. ¿Dónde se encuentran y que
 atributos tiene?
-Tareas
-El problema se divide en 3 partes, de manera que su concreción se realice en forma progresiva. Es una
-guía de como llegar al resultado final, nuestro baash, sin tener que sortear todos los problemas de diseño
-y técnicos de una sola vez.
-Parte A
-Escriba un programa en "C" que actúe com un shell de intérprete de línea de comandos para el sistema
-operativo Linux. Su programa deberá utilizar la misma sintaxis de Bourne shell para correr programas.
-comando argumento1 argumento2 ... ,
-efectuando la búsqueda del comando según se presente como path absoluto, relativo o involucre una
-búsqueda en la secuencia de la variable de entorno PATH. El programa deberá generar un proceso hijo
-para correr el comando, a fin de protegerse de comportamientos malos, y pasarle los argumentos
-correspondientes.
-Es preferible imprimir un prompt con información relevante a la izquierda de donde se introduce el
-comando. El nombre del host, el nombre del usuario y el camino corriente pueden ser algunos ejemplos.
-Los únicos comandos internos que se piden son exit, que termina con la ejecución del intérprete decomandos, y cd (cambiar de directorio actual). Fijense en la llamada al sistema chdir().
-Luego de implementar esta parte, su baash deberá ser capaz de invocar desde simples peticiones como
-date, que involucran búsquedas en PATH, hasta llamadas a comandos de compilación o linking
-utilizando path relativos y decenas de opciones.
-Parte B
-Agregue al shell de la parte anterior, la funcionalidad de correr programas como procesos en background,
-o mejor dicho concurrentemente con el mismo baash. El usuario incluirá el operador '&' a la derecha del
-último argumento para activar esta capacidad. Prueben la nueva versión de la siguiente manera:
-baash-0.01> ./ksamp -l 3 120 &
-baash-0.01> ./ksamp -l 1 120 &
-Deberían obtener una salida no determinística (si efectúan varias corridas) de la información generada
-por el programa del laboratorio 1.
-Parte C
+
+##Tareas
+
+El problema se divide en 3 partes, de manera que su concreción se realice en <i>forma progresiva</i>. Es una guía de como llegar al resultado final, nuestro baash, sin tener que sortear todos los problemas de diseño y técnicos de una sola vez.
+
+###Parte A
+
+<p align="justify">Escriba un programa en <b>C</b> que actúe como un shell de intérprete de línea de comandos para el sistema operativo Linux. Su programa deberá utilizar la misma sintaxis de Bourne shell para correr programas.
+<code>comando argumento1 argumento2 ...</code> ,   
+efectuando la búsqueda del comando según se presente como path absoluto, relativo o involucre una búsqueda en la secuencia de la variable de entorno PATH. El programa deberá generar un proceso hijo para correr el comando, a fin de protegerse de comportamientos malos, y pasarle los argumentos correspondientes.   
+Es preferible imprimir un prompt con información relevante a la izquierda de donde se introduce el comando. El nombre del host, el nombre del usuario y el camino corriente pueden ser algunos ejemplos.
+Los únicos <i>comandos internos</i> que se piden son exit, que termina con la ejecución del intérprete de comandos, y cd (cambiar de directorio actual). Fijense en la llamada al sistema chdir().   
+Luego de implementar esta parte, su baash deberá ser capaz de invocar desde simples peticiones como date, que involucran búsquedas en PATH, hasta llamadas a comandos de compilación o linking utilizando path relativos y decenas de opciones.</p>
+
+###Parte B
+
+<p align="justify">Agregue al shell de la parte anterior, la funcionalidad de correr programas como <i>procesos en background</i>, o mejor dicho concurrentemente con el mismo baash. El usuario incluirá el operador & a la derecha del último argumento para activar esta capacidad. Prueben la nueva versión de la siguiente manera:</p>   
+
+>baash-0.01> ./ksamp -l 3 120 &   
+baash-0.01> ./ksamp -l 1 120 &   
+
+<p align="justify">Deberían obtener una salida no determinística (si efectúan varias corridas) de la información generada por el programa del laboratorio 1.</p>
+
+###Parte C
+
 Incorporen las funcionalidades de redirección y tuberías a baash, de manera tal que se interpreten los
 opeardores < filename, > filename y | command2 argumento2_1 argumento2_2 ... al final de los
 argumentos
