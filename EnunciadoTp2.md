@@ -156,8 +156,8 @@ Deberá soportar sólo uno de los cuatro operadores al mismo tiempo.</p>
 
 ##Cómo atacar los problemas
 
-La principal fuente de información son los capítulos V, VI de:
-D. M. Ritchie and K. Thompson, "The UNIX Time-Sharing System" [html] [pdf]
+La principal fuente de información son los capítulos V, VI de:   
+D. M. Ritchie and K. Thompson, "The UNIX Time-Sharing System" [PDF](https://people.eecs.berkeley.edu/~brewer/cs262/unix.pdf)(ingles) | [HTML](http://www.famaf.proed.unc.edu.ar/mod/resource/view.php?id=273)(español)   
 Este documento indica de manera extremadamente clara como se logró la implementación del shell.
 
 ###Parte A
@@ -215,122 +215,105 @@ int main (int argc, char **argv)
     return 0;
 }
 ```
-La otra llamada al sistema a utilizar es execv, que reemplaza la imagen del proceso por una nueva imagen
-que se encuentra en un archivo. En este pequeño ejemplo, se reemplaza el proceso actual por el que
-ejecuta
-el
-programa
-date.
+<p align="justify">La otra llamada al sistema a utilizar es execv, que reemplaza la imagen del proceso por una nueva imagen que se encuentra en un archivo. En este pequeño ejemplo, se reemplaza el proceso actual por el que ejecuta el programa date.</p>
+```C
 #include <stdio.h>
 #include <unistd.h>
-int
-main (int argc, char **argv)
+
+int main (int argc, char **argv)
 {
-execvp("date",argv);
-printf("Llega hasta aca?\n");
-return 0;
+    execvp("date",argv);
+    printf("Llega hasta aca?\n");
+    return 0;
 }
-Aunque execvp(), parece que le soluciona todos los problemas relativos a la búsqueda del path del
-ejecutable, no se permite su utilización y deberán codificar o reutilizar algoritmos y estructuras de datos
-apropiadas.
-Parte B
-El proceso que ejecuta el programa baash deberá correr concurrentemente con el proceso hijo creado
-para ejecutar el comando, si es que hay un operador '&' a la derecha de todos los argumentos. Simplemente
-no hay que esperar!
-Parte C
-Cuando se crea un proceso, este hereda de los descriptores de archivos abiertos de su padre. Además
-como el proceso 1, denominado init y padre de los restantes procesos del sistema (ps aux | grep
-init, o bien pstree para obtener el árbol genealógico), tiene abierto los tres primeros identificadores de
-archivos stdin, stdout y stderr (0,1 y 2) a descriptores de archivos asociados a la terminal de entrada
-y a la terminal de salida, todos los hijos heredan estos fileid's asociados a los filedescriptors.
-Para implementar los operadores de redirección bastaría con cambiar los filedescriptors asociados a los
-fileid's de stdin, stdout y stderr. Esto se puede hacer con la llamada al sistema dup, que duplica el
-filedescriptor indicado en su argumento, en el menor fileid libre. Veamos un ejemplo que redirige la
-salida a un archivo. Notar que las llamadas al sistema para manejo de archivos que no son las habituales
-de
-la
-libc
-(fopen,
-fclose,
-...).
-#include
-#include
-#include
-#include
-#include
-<stdio.h>
-<stdlib.h>
-<unistd.h>
-<sys/types.h>
-<sys/stat.h>#include <fcntl.h>
+```
+<p align="justify">Aunque execvp(), parece que le soluciona todos los problemas relativos a la búsqueda del path del ejecutable, no se permite su utilización y deberán codificar o reutilizar algoritmos y estructuras de datos apropiadas.</p>
+
+###Parte B
+
+<p align="justify">El proceso que ejecuta el programa baash deberá correr concurrentemente con el proceso hijo creado para ejecutar el comando, si es que hay un operador '&' a la derecha de todos los argumentos. Simplemente no hay que esperar!</p>
+
+###Parte C
+
+<p align="justify">Cuando se crea un proceso, este hereda de los descriptores de archivos abiertos de su padre. Además como el proceso 1, denominado init y padre de los restantes procesos del sistema (ps aux | grep init, o bien pstree para obtener el árbol genealógico), tiene abierto los tres primeros identificadores de archivos stdin, stdout y stderr (0,1 y 2) a descriptores de archivos asociados a la terminal de entrada y a la terminal de salida, todos los hijos heredan estos fileid's asociados a los filedescriptors.   
+Para implementar los operadores de redirección bastaría con cambiar los filedescriptors asociados a los fileid's de stdin, stdout y stderr. Esto se puede hacer con la llamada al sistema dup, que duplica el filedescriptor indicado en su argumento, en el menor fileid libre. Veamos un ejemplo que redirige la salida a un archivo. Notar que las llamadas al sistema para manejo de archivos que no son las habituales de la libc (fopen, fclose, ...).</p>
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+
 #define STDOUT_FID 1
-int
-main (int argc, char **argv)
+
+int main (int argc, char **argv)
 {
-int fid;
-int flags,perm;
-flags = O_WRONLY|O_CREAT|O_TRUNC;
-perm = S_IWUSR|S_IRUSR;
-fid = open("redireccion.out", flags, perm);
-if (fid<0) { perror("open");exit(1); }
-close(STDOUT_FID); /* stdout def. en stdio.h es un FILE* */
-if (dup(fid)<0) { perror("dup"); exit(1); }
-printf("Hello World!\n");
-close(fid);
-return 0;
+    int fid;
+    int flags,perm;
+
+    flags = O_WRONLY|O_CREAT|O_TRUNC;
+    perm = S_IWUSR|S_IRUSR;
+    fid = open("redireccion.out", flags, perm);
+    if (fid<0) { perror("open");exit(1); }
+    close(STDOUT_FID); /* stdout def. en stdio.h es un FILE* */
+    if (dup(fid)<0) { perror("dup"); exit(1); }
+
+    printf("Hello World!\n");
+    close(fid);
+
+    return 0;
 }
-Para implementar el operador de tubería '|', debemos utilizar la syscall pipe, la cual crea en el espacio
-del filesystem un nuevo nodo de este tipo y devuelve dos fileid's que serán la salida y la entrada de la
-tubería.
-Veamos
-un
-sencillo
-ejemplo
-de
-IPC.
-#include
-#include
-#include
-#include
-<stdio.h>
-<stdlib.h>
-<unistd.h>
-<sys/wait.h>
-int
-main (int argc, char **argv)
+```
+
+<p align="justify">Para implementar el operador de tubería '|', debemos utilizar la syscall pipe, la cual crea en el espacio del filesystem un nuevo nodo de este tipo y devuelve dos fileid's que serán la salida y la entrada de la tubería. Veamos un sencillo ejemplo de IPC.</p>
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main (int argc, char **argv)
 {
-int fork_id;
-int srv_client_pipe[2];
-int client_srv_pipe[2];
-if (pipe(srv_client_pipe)<0) { perror("srv_client_pipe");exit(1); }
-if (pipe(client_srv_pipe)<0) { perror("client_srv_pipe");exit(1); }
-if ((fork_id = fork())<0) { perror("fork");exit(1); };
-if (fork_id!=0) { /* soy padre, soy cliente */
-int status;
-int x,fx;x = 8;
-printf("CLIENTE: envia %d\n",x);
-write(client_srv_pipe[1], &x, sizeof(int));
-read(srv_client_pipe[0], &fx, sizeof(int));
-printf("CLIENTE: recibe %d\n",fx);
-wait(&status);
-close(srv_client_pipe[0]);
-close(srv_client_pipe[1]);
-close(client_srv_pipe[0]);
-close(client_srv_pipe[1]);
+    int fork_id;
+    int srv_client_pipe[2];
+    int client_srv_pipe[2];
+
+    if (pipe(srv_client_pipe)<0) { perror("srv_client_pipe");exit(1); }
+    if (pipe(client_srv_pipe)<0) { perror("client_srv_pipe");exit(1); }
+    if ((fork_id = fork())<0) { perror("fork");exit(1); };
+
+    if (fork_id!=0) { /* soy padre, soy cliente */
+        int status;
+        int x,fx;
+        x = 8;
+        printf("CLIENTE: envia %d\n",x);
+        write(client_srv_pipe[1], &x, sizeof(int));
+        read(srv_client_pipe[0], &fx, sizeof(int));
+        printf("CLIENTE: recibe %d\n",fx);
+        wait(&status);
+        close(srv_client_pipe[0]);
+        close(srv_client_pipe[1]);
+        close(client_srv_pipe[0]);
+        close(client_srv_pipe[1]);
+    }
+    else { /* soy hijo, soy server */
+        int in,out;
+        read(client_srv_pipe[0], &in, sizeof(int));
+        printf("SERVIDOR: recibe %d\n",in);
+        out = in*in;
+        printf("SERVIDOR: envia %d\n",out);
+        write(srv_client_pipe[1], &out, sizeof(int));
+    }
+
+    return 0;
 }
-else { /* soy hijo, soy server */
-int in,out;
-read(client_srv_pipe[0], &in, sizeof(int));
-printf("SERVIDOR: recibe %d\n",in);
-out = in*in;
-printf("SERVIDOR: envia %d\n",out);
-write(srv_client_pipe[1], &out, sizeof(int));
-}
-return 0;
-}
-Notar que este programa, aunque es concurrente, presenta sólo un interleaving en su salida. Se dice que
-el programa está fuertemente sincronizado debido a las primitivas de comunicación.
-Tips
+```
+<p align="justify">Notar que este programa, aunque es concurrente, presenta sólo un interleaving en su salida. Se dice que el programa está fuertemente sincronizado debido a las primitivas de comunicación.</p>
+
+##Tips
 El problema de la búsqueda en la secuencia PATH es un simple problema de búsqueda de secuencia, que
 con un buen tipo abstracto de dato (TAD) de secuencia implementado sobre listas se debería resolver el
 problema de manera compacta.
