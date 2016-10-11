@@ -151,78 +151,71 @@ baash-0.01> ./ksamp -l 1 120 &
 
 ###Parte C
 
-Incorporen las funcionalidades de redirección y tuberías a baash, de manera tal que se interpreten los
-opeardores < filename, > filename y | command2 argumento2_1 argumento2_2 ... al final de los
-argumentos
-del
-comando.
-Deberá soportar sólo uno de los cuatro operadores al mismo tiempo.
-Cómo atacar los problemas
+<p align="justify">Incorporen las funcionalidades de redirección y tuberías a baash, de manera tal que se interpreten los opeardores <code> < filename, > filename y | command2 argumento2_1 argumento2_2 ...</code> al final de los argumentos del comando.   
+Deberá soportar sólo uno de los cuatro operadores al mismo tiempo.</p>
+
+##Cómo atacar los problemas
+
 La principal fuente de información son los capítulos V, VI de:
 D. M. Ritchie and K. Thompson, "The UNIX Time-Sharing System" [html] [pdf]
 Este documento indica de manera extremadamente clara como se logró la implementación del shell.
-Parte A
-Se puede ir paso a paso, generando programas de prueba que realicen tareas cada vez más complejas y
-cercanas al enunciado de la parte A. Si usted se siente confiado respecto a poder solucionar el problema
-sin hacer desarrollo incremental, puede saltar estos pasos.
-1. Escriba un programa que inicialice las variables e ingrese en un lazo que pida entrada por
-teclado y que termine sólo cuando se ingresa una condición de EOF (end of file) como Ctrl-D o
-el comando interno exit.
-2. Refine el punto anterior de manera tal que haga el parsing de la línea de comandos y cargue
-char* argv[] y argc.
-3. En el siguiente refinamiento, use argv[0] para encontrar el archivo ejecutable, e impriman el
-path completo del archivo.
+
+###Parte A
+
+<p align="justify">Se puede ir paso a paso, generando programas de prueba que realicen tareas cada vez más complejas y cercanas al enunciado de la parte A. Si usted se siente confiado respecto a poder solucionar el problema sin hacer desarrollo incremental, puede saltar estos pasos.</p>
+1. Escriba un programa que inicialice las variables e ingrese en un lazo que pida entrada por teclado y que termine sólo cuando se ingresa una condición de EOF (end of file) como Ctrl-D o el comando interno exit.
+2. Refine el punto anterior de manera tal que haga el parsing de la línea de comandos y cargue char* argv[] y argc.
+3. En el siguiente refinamiento, use argv[0] para encontrar el archivo ejecutable, e impriman el path completo del archivo.
 4. Mejore su programa para que acepte path absolutos y relativos.
 5. Active en su prototipo la posibilidad de buscar en los directorios de la lista PATH.
 6. Ahora sí, cree el hijo y ejecute el comando con sus argumentos.
-Esta parte debería ser un reflejo exacto del poder de las llamadas a sistema para manejo de procesos
-fork(), execv(), y wait(). Todo lo que resta es el parsing de la línea de comandos y la impresión delprompt.
-Veamos un ejemplo de uso del fork y wait para crear toda una parentela de procesos. Notar el
-interleaving que se produce en las ejecuciones.
-#include
-#include
-#include
-#include
-<stdio.h>
-<stdlib.h>
-<unistd.h>
-<sys/wait.h>
+
+<p align="justify">Esta parte debería ser un reflejo exacto del poder de las llamadas a sistema para manejo de procesos fork(), execv(), y wait(). Todo lo que resta es el parsing de la línea de comandos y la impresión delprompt.   
+Veamos un ejemplo de uso del fork y wait para crear toda una parentela de procesos. Notar el interleaving que se produce en las ejecuciones.</p>
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
 #define N 8
-int
-main (int argc, char **argv)
+
+int main (int argc, char **argv)
 {
-unsigned int i,j,h,s;
-int status;
-if (argc!=2) {
-fprintf(stderr,"Uso: %s nro_de_hijos\n",argv[0]);
-exit(1);
+    unsigned int i,j,h,s;
+    int status;
+    if (argc!=2) {
+        fprintf(stderr,"Uso: %s nro_de_hijos\n",argv[0]);
+        exit(1);
+    }
+    h = atoi(argv[1]);
+    for (i=0;i<h;i++) {
+        s = fork();
+        if (s<0) {
+            perror("Creando el hijo");
+            exit(1);
+        }
+        else if (s==0) {
+            for(j=0;j<N;j++)
+                printf("HIJO pid=%5d: %3d\n",getpid(),j);
+            return 0; /*no quiero nietos!*/
+        }
+        else
+            printf("PADRE: hijo pid=%5d, creado\n",s);
+    }
+    for (i=0;i<h;i++) {
+        s = wait(&status);
+        if (s<0) {
+            perror("Esperando el hijo");
+            exit(1);
+        }
+        printf("PADRE: hijo pid=%5d, terminado\n",s);
+    }
+    return 0;
 }
-h = atoi(argv[1]);
-for (i=0;i<h;i++) {
-s = fork();
-if (s<0) {
-perror("Creando el hijo");
-exit(1);
-}
-else if (s==0) {
-for(j=0;j<N;j++)
-printf("HIJO pid=%5d: %3d\n",getpid(),j);
-return 0;
-/*no quiero nietos!*/
-}
-else
-printf("PADRE: hijo pid=%5d, creado\n",s);
-}
-for (i=0;i<h;i++) {
-s = wait(&status);
-if (s<0) {
-perror("Esperando el hijo");
-exit(1);
-}
-printf("PADRE: hijo pid=%5d, terminado\n",s);
-}
-return 0;
-}La otra llamada al sistema a utilizar es execv, que reemplaza la imagen del proceso por una nueva imagen
+```
+La otra llamada al sistema a utilizar es execv, que reemplaza la imagen del proceso por una nueva imagen
 que se encuentra en un archivo. En este pequeño ejemplo, se reemplaza el proceso actual por el que
 ejecuta
 el
