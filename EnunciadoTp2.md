@@ -314,40 +314,25 @@ int main (int argc, char **argv)
 <p align="justify">Notar que este programa, aunque es concurrente, presenta sólo un interleaving en su salida. Se dice que el programa está fuertemente sincronizado debido a las primitivas de comunicación.</p>
 
 ##Tips
-El problema de la búsqueda en la secuencia PATH es un simple problema de búsqueda de secuencia, que
-con un buen tipo abstracto de dato (TAD) de secuencia implementado sobre listas se debería resolver el
-problema de manera compacta.
-Planteen el problema de parseo de forma general, ya saben todas las posibilidades que hay para parsear,
-asi que no debería ser difícil realizar una funcion parse_command() que devuelva una estructura
-command que contega toda la información necesaria para ejecutar el o los comandos, y aplicar los
-operadores.
+
+<p align="justify">El problema de la búsqueda en la secuencia PATH es un simple problema de búsqueda de secuencia, que con un buen tipo abstracto de dato (TAD) de secuencia implementado sobre listas se debería resolver el problema de manera compacta.
+Planteen el problema de parseo de forma general, ya saben todas las posibilidades que hay para parsear, asi que no debería ser difícil realizar una funcion parse_command() que devuelva una estructura command que contega toda la información necesaria para ejecutar el o los comandos, y aplicar los operadores.
 Si es lo suficientemente general, los demás puntos saldrán sin esfuerzo adicional.
-El shell refleja tan bien la estructura interna de las llamadas al sistema de los UNIX para creación de
-procesos, manejo de corrientes e IPC, como se refleja en "The UNIX Time-Sharing System" en su sección
-VI, que el programa principal debería ser muy compacto. Si no logran esto reorganicen sus ideas
-intentando ser lo más económicos posible. Se recomienda fuertemente leer este artículo.
-El libro "Advanced Linux Programming", muestra le uso del assert(), y como manejar correctamente
-los errores que pueden devolver las llamadas a sistema. Estudien este material antes de comenzar la
-codificación. Los ejemplos de código contienen un poco de programación defensiva.
-Para ver cuanto se sigue la programación defensiva en la práctica usual de desarrollo de software vayan
-a freshmeat.net, busquen proyectos cualquiera en C, con fuentes disponibles, bajen la última versión, yencuentren en los fuentes una syscall de la cual se ignora el resultado. Miren el código de OpenSSH. Qué
-notan? Este tip está tomando la forma de ejercicio obligatorio y debe comentarse en la documentación
-del laboratorio.
+El shell refleja tan bien la estructura interna de las llamadas al sistema de los UNIX para creación de procesos, manejo de corrientes e IPC, como se refleja en <i>"The UNIX Time-Sharing System"</i> en su sección VI, que el programa principal debería ser muy compacto. Si no logran esto reorganicen sus ideas intentando ser lo más económicos posible. Se recomienda fuertemente leer este artículo.
+El libro "Advanced Linux Programming", muestra le uso del assert(), y como manejar correctamente los errores que pueden devolver las llamadas a sistema. Estudien este material antes de comenzar la codificación. Los ejemplos de código contienen un poco de <i>programación defensiva</i>.
+Para ver cuanto se sigue la programación defensiva en la práctica usual de desarrollo de software vayan a [freshmeat.net](http://freecode.com/), busquen proyectos cualquiera en C, con fuentes disponibles, bajen la última versión, yencuentren en los fuentes una syscall de la cual se ignora el resultado. Miren el código de OpenSSH. Qué notan? Este tip está tomando la forma de ejercicio obligatorio y debe comentarse en la documentación del laboratorio.</p>
+
 Material adicional:
-
-
-
-"Pipes, Redirection, and Filters" del libro "The Art of Unix Programming".
-Capítulos 3 (Process) y 5 (Interprocess Communication) del libro "Advanced Linux
-Programming".
-Capítulo "Implementing a Job Control Shell", de "The GNU C Library Reference Manual"
-Tareas Adicionales
+
+ * "Pipes, Redirection, and Filters" del libro "The Art of Unix Programming".
+ * Capítulos 3 (Process) y 5 (Interprocess Communication) del libro "Advanced Linux Programming".
+ * Capítulo "Implementing a Job Control Shell", de "The GNU C Library Reference Manual"
+
+##Tareas Adicionales
+
 Si les sobra tiempo pueden hacer las siguientes mejoras:
-
-
-
-Posibilidad de mezclar los 4 operadores "&<>|", a lo más una vez cada uno, en la misma línea de
-comandos.
-Manejar bien los procesos lanzados en background para que no se generen zombies. Pueden
-consultar la sección 3.4.3 de "Advanced Linux Programming".
-Prompt configurable desde la variable de entorno.
+ * Posibilidad de mezclar los 4 operadores "&<>|", a lo más una vez cada uno, en la misma línea de comandos.
+ * Manejar bien los procesos lanzados en background para que no se generen zombies. Pueden consultar la sección 3.4.3 de "Advanced Linux Programming".
+ * Prompt configurable desde la variable de entorno.
+
+---
