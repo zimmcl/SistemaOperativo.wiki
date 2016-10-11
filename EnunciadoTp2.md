@@ -20,107 +20,77 @@ Hará que el shell ejecute un proceso con el programa binario que se encuentra e
 
 ##Operación Básica
 
-La sintáxis básica del intérprete de comandos más usual de UNIX, conocido como Bourne shell (Bourne
-again shell - bash, en Linux) es la siguiente,
-comando argumento1 argumento2 ...
-donde el comando y los argumentos son secuencias de caracteres separados por uno o más espacios.
-La semántica dice que al presionar Enter el shell buscará el comando dentro de los comandos internos y
-si no lo encuentra tratará de buscar un archivo ejecutable con ese nombre, siguiendo las reglas de caminode UNIX o componiendo el comando a la secuencia de la variable de entorno PATH, para luego crear un
-proceso hijo que cargará y ejecutará el contenido de ese archivo con los argumentos correspondientes.
-Los comandos internos son manejados directamente por el shell, sin requerir de ningún archivo externo.
-Un ejemplo es el comando de cambio de directorio cd, el cual no se encuentra como archivo ejecutable
-en ningún lugar del árbol de directorio (el comando find /bin /sbin /usr/bin /usr/sbin -perm
-+400 -type f -name cd no devuelve nada). Con man bash-builtins obtenemos una lista de todos
-los comandos internos implementados en bash.
-Si el comando no es un builtin, el shell deberá buscar un archivo dentro de su sistema de archivos,
-cargarlo y ejecutarlo pasándole los argumentos. El problema principal es dónde buscar este archivo.
+<p align="justify">La sintáxis básica del intérprete de comandos más usual de UNIX, conocido como Bourne shell (Bourne again shell - bash, en Linux) es la siguiente,   
+<code>comando argumento1 argumento2 ...</code>   
+donde el comando y los argumentos son secuencias de caracteres separados por uno o más espacios. La semántica dice que al presionar Enter el shell buscará el comando dentro de los <i>comandos internos</i> y si no lo encuentra tratará de buscar un archivo ejecutable con ese nombre, siguiendo las reglas de caminode UNIX o componiendo el comando a la secuencia de la <i>variable de entorno</i> PATH, para luego crear un <i>proceso hijo</i> que cargará y ejecutará el contenido de ese archivo con los argumentos correspondientes.   
+Los <i>comandos internos</i> son manejados directamente por el shell, sin requerir de ningún archivo externo.
+Un ejemplo es el comando de cambio de directorio cd, el cual no se encuentra como archivo ejecutable en ningún lugar del árbol de directorio (el comando find /bin /sbin /usr/bin /usr/sbin -perm +400 -type f -name cd no devuelve nada). Con man bash-builtins obtenemos una lista de todos los comandos internos implementados en bash.   
+Si el comando no es un <i>builtin</i>, el shell deberá buscar un archivo dentro de su sistema de archivos, cargarlo y ejecutarlo pasándole los argumentos. El problema principal es dónde buscar este archivo.</p>
 Existen tres formas:
-
-
-
-Camino absoluto
-Camino relativo
-Búsqueda en secuencia PATH
-Cuando el comando comienza con /, este se toma como un camino absoluto dentro del árbol del
-filesystem, el shell cargará en memoria y ejecutará el comando. En cambio si el comando comienza con
-el nombre de un directorio, . o .., se debe seguir las reglas usuales de camino relativo de UNIX, cargar
-y ejecutar el archivo comando, relativo al camino actual (ver comando pwd).
-Otro mecanismo entra en juego cuando el comando no comienza con un delimitador de camino absoluto
-o relativo. La variable de entorno PATH, que puede ser leida con el comando env o con echo $PATH, sirve
-de secuencia de caminos absolutos o relativos, separados por ':' que serán prefijados a cada commando
-hasta encontrar un archivo que pueda ser leído y ejecutado.
-Usemos el archivo ejecutable /bin/date que nos proporciona la fecha y hora del sistema para
-ejemplificar los mecanismos de camino absoluto, relativo y secuencia PATH.
-[juan@hal juan]$ /bin/date
-Sun Aug 31 15:33:22 ART 2010
-[juan@hal juan]$ cd /usr
-[juan@hal /usr]$ ../bin/date
-Sun Aug 31 15:33:57 ART 2010
-[juan@hal /usr]$ cd /
-[juan@hal /]$ bin/date
-Sun Aug 31 15:34:24 ART 2010
-[juan@hal /]$ cd ~
-[juan@hal juan]$ date
-Sun Aug 31 15:35:02 ART 2010
+ * Camino absoluto
+ * Camino relativo
+ * Búsqueda en secuencia PATH   
+
+<p align="justify">Cuando el comando comienza con /, este se toma como un <i>camino absoluto</i> dentro del árbol del filesystem, el shell cargará en memoria y ejecutará el comando. En cambio si el comando comienza con
+el nombre de un directorio, . o .., se debe seguir las reglas usuales de <i>camino relativo</i> de UNIX, cargar
+y ejecutar el archivo comando, relativo al camino actual (ver comando pwd).   
+Otro mecanismo entra en juego cuando el comando no comienza con un delimitador de camino absoluto o relativo. La variable de entorno PATH, que puede ser leida con el comando env o con echo $PATH, sirve de secuencia de caminos absolutos o relativos, separados por ':' que serán prefijados a cada commando hasta encontrar un archivo que pueda ser leído y ejecutado.   
+Usemos el archivo ejecutable /bin/date que nos proporciona la fecha y hora del sistema para ejemplificar los mecanismos de camino absoluto, relativo y secuencia PATH.</p>   
+
+>[juan@hal juan]$ /bin/date   
+Sun Aug 31 15:33:22 ART 2010   
+[juan@hal juan]$ cd /usr   
+[juan@hal /usr]$ ../bin/date   
+Sun Aug 31 15:33:57 ART 2010   
+[juan@hal /usr]$ cd /   
+[juan@hal /]$ bin/date   
+Sun Aug 31 15:34:24 ART 2010   
+[juan@hal /]$ cd ~   
+[juan@hal juan]$ date   
+Sun Aug 31 15:35:02 ART 2010      
+
 Todos los comandos ejecutados por bash son el mismo /bin/date.
-Ejercicios
+
+###Ejercicios | [Respuestas]()
+
 1. ¿Cómo ejecutamos un archivo que se llama exactamente como un builtin?
-2. ¿Por qué las recomendaciones de seguridad indican que es peligroso tener ./ en PATH al más puro
-estilo DOS?3. Supongamos que existen 2 comandos posibles dentro de la secuencia que contiene PATH, donde
-el primero en la secuencia no está marcado como ejecutable y el segundo si. ¿Qué hace el
-intérprete bash, ejecuta el segundo o informa que el primero no tiene permiso de ejecución?
-(incorporen esta semántica a baash)
-4. Indique qué sucede cuando se tiene un directorio en el pwd actual con el mismo nombre que un
-archivo ejecutable en el PATH. ¿Dice que no puede ejecutar un directorio o ejecuta el comando
-que encontró? (sigan esta forma en baash)
+2. ¿Por qué las recomendaciones de seguridad indican que es peligroso tener ./ en PATH al más puro estilo DOS?
+3. Supongamos que existen 2 comandos posibles dentro de la secuencia que contiene PATH, donde el primero en la secuencia no está marcado como ejecutable y el segundo si. ¿Qué hace el intérprete bash, ejecuta el segundo o informa que el primero no tiene permiso de ejecución? (incorporen esta semántica a baash)
+4. Indique qué sucede cuando se tiene un directorio en el pwd actual con el mismo nombre que un archivo ejecutable en el PATH. ¿Dice que no puede ejecutar un directorio o ejecuta el comando que encontró? (sigan esta forma en baash)
 5. Obtengan la lógica más sencilla que unifique los tres tipos de búsqueda.
 6. ¿Podemos poner directorios relativos en PATH? (hagan lo propio con baash)
-Procesos en Segundo Plano
-En el paradigma básico para ejecutar un comando, el shell es el proceso padre que crea a un hijo que
-cargará y ejecutará el comando que se encuentra en el filesystem. Mientras tanto el padre quedará
-esperando
-hasta
-que
-el
-proceso
-hijo
-termine.
-La semántica puede ser cambiada para que el padre no espere la terminación del hijo, si le agregamos al
-final el símbolo '&'. Este operador, crea la posibilidad de ejecutar procesos de manera concurrente, es
-decir, si el comando que ejecutamos termina con & y demora un tiempo relativamente largo, todo lo que
-iniciemos desde el shell y el shell mismo estarán ejecutándose “al mismo tiempo”.
-Esta característica resulta muy útil cuando nuestro kernel esta corriendo sobre un motherboard SMP
-(symmetric multiprocessing), que soporta varios microprocesadores compartiendo una única imagen de
-memoria principal. Si tenemos un par de programas que tardan mucho en calcular decimales de pi o de
-e, podemos ponerlos a correr de manera que cada uno ocupe un microprocesador, mientras utilizamos un
-poco
-de
-los
-dos
-micros
-para
-jugar.
-[juan@deepblue calculosLargos]$ ./decimalesPi salidaPi.txt &
-[juan@deepblue calculosLargos]$ ./decimalesE salidaE.txt &
-[juan@deepblue calculosLargos]$ freeciv
-Existe un problema con los procesos hijos en background, la entrada y salida estandar se comparten
-entre todos, con lo cual tendremos salidas de pantalla entrelazadas y las entradas por teclado serán no-
-deterministicamente asignadas a alguno de los procesos que están corriendo.
-Este ejemplo nos muestra el lio que se puede armar.
-[juan@hal juan]$ yes "HOLA" & yes "CHAU" &
-... ud. acaba de perder el control de esa shell ...
-Ejercicios
+
+##Procesos en Segundo Plano
+
+En el paradigma básico para ejecutar un comando, el shell es el proceso padre que crea a un hijo que cargará y ejecutará el comando que se encuentra en el filesystem. Mientras tanto el padre quedará esperando hasta que el proceso hijo termine.   
+La semántica puede ser cambiada para que el padre no espere la terminación del hijo, si le agregamos al final el símbolo '&'. Este operador, crea la posibilidad de ejecutar procesos de manera concurrente, es decir, si el comando que ejecutamos termina con & y demora un tiempo relativamente largo, todo lo que iniciemos desde el shell y el shell mismo estarán ejecutándose “al mismo tiempo”.   
+Esta característica resulta muy útil cuando nuestro kernel esta corriendo sobre un motherboard SMP (symmetric multiprocessing), que soporta varios microprocesadores compartiendo una única imagen de memoria principal. Si tenemos un par de programas que tardan mucho en calcular decimales de <i>pi</i> o de <i>e</i>, podemos ponerlos a correr de manera que cada uno ocupe un microprocesador, mientras utilizamos un poco de los dos micros para jugar.   
+
+>[juan@deepblue calculosLargos]$ ./decimalesPi salidaPi.txt &   
+[juan@deepblue calculosLargos]$ ./decimalesE salidaE.txt &   
+[juan@deepblue calculosLargos]$ freeciv   
+
+Existe un problema con los procesos hijos en <i>background</i>, la entrada y salida estandar se comparten entre todos, con lo cual tendremos salidas de pantalla entrelazadas y las entradas por teclado serán no deterministicamente asignadas a alguno de los procesos que están corriendo.   
+Este ejemplo nos muestra el lio que se puede armar.   
+
+>[juan@hal juan]$ yes "HOLA" & yes "CHAU" &   
+... ud. acaba de perder el control de esa shell ...   
+
+###Ejercicios | [Respuestas]()
+
 1. Investiguen cuales son los comandos internos para manejo de procesos en background de bash.
-2. En el ejemplo de arriba el operador '&' funciona como operador de composición paralela. Hay un
-operador de composición secuencial en Bourne shell. ¿Cuál es?
-3. Investiguen como bash forma el árbol de procesos cuando ejecutamos cmd1 & cmd2 & cmd3 &
-... & cmdN. Piensen la respuesta y luego utilicen pstree para corroborarla. Apliquen losresultados de su observación a baash.
+2. En el ejemplo de arriba el operador '&' funciona como operador de composición paralela. Hay un operador de composición secuencial en Bourne shell. ¿Cuál es?
+3. Investiguen como bash forma el árbol de procesos cuando ejecutamos `cmd1 & cmd2 & cmd3 & ... & cmdN`. Piensen la respuesta y luego utilicen pstree para corroborarla. Apliquen los resultados de su observación a baash.
 4. Indique cuantas letras 'a' debería imprimir el siguiente programa:
+```C
 fork();
 fork();
 fork();
 printf("a");
-Redirección de la Entrada/Salida
+```
+
+##Redirección de la Entrada/Salida
+
 Cuando se crea un proceso, se le asignan tres identificadores de archivos (file descriptors): stdin,
 stdout y stderr. Si se lee desde stdin, los datos que se reciben serán dirigidos desde el teclado al file
 descriptor stdin. Similarmente, los datos escritos en stdout, stderr serán mapeados a la pantalla de la
