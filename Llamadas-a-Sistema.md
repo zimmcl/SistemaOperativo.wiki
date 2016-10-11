@@ -1,13 +1,13 @@
 <table>
       <tr>
-          <td><a href="#Creacion">Creación de Procesos</a></td>
-          </tr>
-          <tr>
-              <td>Celda 4</td>
-          </tr>
+          <td><a href="#Creacion">1. Creación de Procesos</a></td>
+      </tr>
+      <tr>
+          <td>Celda 4</td>
+      </tr>
 </table>
 
-<a id="Creacion"><h2>Creación de Procesos</h2></a>
+<a name="Creacion"><h2>Creación de Procesos</h2></a>
 <p align="justify">A la hora de crear procesos linux provee de dos funciones para dicho cometido, la función clone() y la función fork(). Ambas crean un nuevo proceso a partir del proceso padre pero de una manera distinta.</p>
 <p align="justify">Cuando utilizamos la llamada al sistema <i>fork</i>, el proceso hijo creado es una copia exacta del padre (salvo por el PID y la memoria que ocupa). Al proceso hijo se le facilita una copia de las variables del proceso padre y de los descriptores de fichero. Es importante destacar que las variables del proceso hijo son una copia de las del padre (no se refieren físicamente a la misma variable), por lo que modificar una variable en uno de los procesos no se refleja en el otro.</p>
 <p align="justify">La llamada al sistema <i>clone</i> es mucho más genérica y flexible que el fork, ya que nos permite definir qué van a compartir los procesos padre e hijo.</p> 
