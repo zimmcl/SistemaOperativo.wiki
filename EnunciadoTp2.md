@@ -62,16 +62,16 @@ Todos los comandos ejecutados por bash son el mismo /bin/date.
 
 ##Procesos en Segundo Plano
 
-En el paradigma básico para ejecutar un comando, el shell es el proceso padre que crea a un hijo que cargará y ejecutará el comando que se encuentra en el filesystem. Mientras tanto el padre quedará esperando hasta que el proceso hijo termine.   
+<p align="justify">En el paradigma básico para ejecutar un comando, el shell es el proceso padre que crea a un hijo que cargará y ejecutará el comando que se encuentra en el filesystem. Mientras tanto el padre quedará esperando hasta que el proceso hijo termine.   
 La semántica puede ser cambiada para que el padre no espere la terminación del hijo, si le agregamos al final el símbolo '&'. Este operador, crea la posibilidad de ejecutar procesos de manera concurrente, es decir, si el comando que ejecutamos termina con & y demora un tiempo relativamente largo, todo lo que iniciemos desde el shell y el shell mismo estarán ejecutándose “al mismo tiempo”.   
-Esta característica resulta muy útil cuando nuestro kernel esta corriendo sobre un motherboard SMP (symmetric multiprocessing), que soporta varios microprocesadores compartiendo una única imagen de memoria principal. Si tenemos un par de programas que tardan mucho en calcular decimales de <i>pi</i> o de <i>e</i>, podemos ponerlos a correr de manera que cada uno ocupe un microprocesador, mientras utilizamos un poco de los dos micros para jugar.   
+Esta característica resulta muy útil cuando nuestro kernel esta corriendo sobre un motherboard SMP (symmetric multiprocessing), que soporta varios microprocesadores compartiendo una única imagen de memoria principal. Si tenemos un par de programas que tardan mucho en calcular decimales de <i>pi</i> o de <i>e</i>, podemos ponerlos a correr de manera que cada uno ocupe un microprocesador, mientras utilizamos un poco de los dos micros para jugar.</p>   
 
 >[juan@deepblue calculosLargos]$ ./decimalesPi salidaPi.txt &   
 [juan@deepblue calculosLargos]$ ./decimalesE salidaE.txt &   
 [juan@deepblue calculosLargos]$ freeciv   
 
-Existe un problema con los procesos hijos en <i>background</i>, la entrada y salida estandar se comparten entre todos, con lo cual tendremos salidas de pantalla entrelazadas y las entradas por teclado serán no deterministicamente asignadas a alguno de los procesos que están corriendo.   
-Este ejemplo nos muestra el lio que se puede armar.   
+<p align="justify">Existe un problema con los procesos hijos en <i>background</i>, la entrada y salida estandar se comparten entre todos, con lo cual tendremos salidas de pantalla entrelazadas y las entradas por teclado serán no deterministicamente asignadas a alguno de los procesos que están corriendo.   
+Este ejemplo nos muestra el lio que se puede armar.</p>   
 
 >[juan@hal juan]$ yes "HOLA" & yes "CHAU" &   
 ... ud. acaba de perder el control de esa shell ...   
@@ -91,37 +91,27 @@ printf("a");
 
 ##Redirección de la Entrada/Salida
 
-Cuando se crea un proceso, se le asignan tres identificadores de archivos (file descriptors): stdin,
-stdout y stderr. Si se lee desde stdin, los datos que se reciben serán dirigidos desde el teclado al file
-descriptor stdin. Similarmente, los datos escritos en stdout, stderr serán mapeados a la pantalla de la
-terminal.
+<p align="justify">Cuando se crea un proceso, se le asignan tres identificadores de archivos <i>(file descriptors)</i>: stdin, stdout y stderr. Si se lee desde stdin, los datos que se reciben serán dirigidos desde el teclado al file descriptor stdin. Similarmente, los datos escritos en stdout, stderr serán mapeados a la pantalla de la terminal.   
 El usuario puede redefinir el stdin desde la línea de comandos del shell si se provee al final del comando
-un '<' y un nombre de archivo. Este archivo reemplazará el flujo estandar de entrada, por lo que los
-valores
-que
-lea
-el
-comando
-serán
-extraidos
-desde
-el
-archivo.
-Similarmente podemos redefinir el file descriptor de stdout con '>' y un nombre de archivo al final del
-comando, para indicar que toda la salida estandar del comando se acumule en dicho archivo.
-Como ejemplo podemos recolectar estadísticas sobre un header del código fuente del kernel y ponerlo
-en un archivo de estadísticas.
-[juan@hal juan]$ wc < kernel.h > kernel.h.stats
-O, si nuestros programas generan sus resultados en pantalla, podemos ejecutarlos concurrentemente y
-mantener sus salidas separadas, mientras las monitoreamos con el comando tail.
-[juan@deepblue juan]$ forest3d -n 0.2 > n0.2.out &
-[juan@deepblue juan]$ forest3d -n 0.3 > n0.3.out &
-[juan@deepblue juan]$ tail -f n0.2.out n0.3.out
-Ejercicios
-1. Las corrientes estandar stdout y stderr están dirigidas ambas a la consola. ¿Cómo podemos
-utilizar los opeardores de redirección para separarlas?
-2. De más ejemplos de como usar la redireccion de entrada? Tenga cuidado que muchos programas
-deshabilitan la posibilidad de redirigir la entrada estandar a otra cosa que no sea una terminal.Tuberías (pipes)
+un < y un nombre de archivo. Este archivo reemplazará el flujo estandar de entrada, por lo que los valores que lea el comando serán extraidos desde el archivo.   
+Similarmente podemos redefinir el file descriptor de stdout con > y un nombre de archivo al final del comando, para indicar que toda la salida estandar del comando se acumule en dicho archivo.   
+Como ejemplo podemos recolectar estadísticas sobre un header del código fuente del kernel y ponerlo en un archivo de estadísticas.</p>   
+
+>[juan@hal juan]$ wc < kernel.h > kernel.h.stats
+
+<p align="justify">O, si nuestros programas generan sus resultados en pantalla, podemos ejecutarlos concurrentemente y mantener sus salidas separadas, mientras las monitoreamos con el comando tail.</p>   
+
+>[juan@deepblue juan]$ forest3d -n 0.2 > n0.2.out &   
+[juan@deepblue juan]$ forest3d -n 0.3 > n0.3.out &   
+[juan@deepblue juan]$ tail -f n0.2.out n0.3.out   
+
+###Ejercicios | [Respuestas]()
+
+1. Las corrientes estandar stdout y stderr están dirigidas ambas a la consola. ¿Cómo podemos utilizar los opeardores de redirección para separarlas?
+2. De más ejemplos de como usar la redireccion de entrada? Tenga cuidado que muchos programas deshabilitan la posibilidad de redirigir la entrada estandar a otra cosa que no sea una terminal.
+
+##Tuberías (pipes)
+
 Las tuberías o pipes son el principal mecanismo de Comunicación entre Procesos (IPC) para sistemas
 UNIX. Una tubería se compone de dos puntas, una entrada y una salida, cada una conectada a un proceso.
 Las puntas de una tubería son un par de file descriptors, uno para escribir y el otro para leer. Un pipe es
