@@ -27,4 +27,10 @@ Los cuatro elementos estructurales principales son:
  * Registro de instrucción (IR). Contiene la última instrucción leída.
  * Palabra de estado del programa (PSW). Contiene información de estado.
 
+<h4>1.3 En términos generales, ¿cuáles son las cuatro acciones distintas que puede especificar una instrucción de máquina?</h4>
+<p align=justify>Un programa que va a ejecutarse en un procesador consta de un conjunto de instrucciones almacenadas en memoria. Al principio de cada ciclo de instrucción, el procesador lee una instrucción de la memoria, el contador de programa almacena la dirección de la siguiente instrucción que se va a leer, la instrucción leída se carga dentro de un registro del procesador conocido como registro de instrucción. La instrucción contiene bits que especifican la acción que debe realizar el procesador. El procesador interpreta la instrucción y lleva a cabo la acción requerida. Estas acciones se dividen en cuatro categorías:</p>
+ * <b>Procesador-memoria</b>. Se pueden transferir datos desde el procesador a la memoria o viceversa.
+ * <b>Procesador-E/S</b>. Se pueden enviar datos a un dispositivo periférico o recibirlos desde el mismo, transfiriéndolos entre el procesador y un módulo de E/S.
+ * <b>Procesamiento de datos</b>. El procesador puede realizar algunas operaciones aritméticas o lógicas sobre los datos.
+ * <b>Control</b>. Una instrucción puede especificar que se va a alterar la secuencia de ejecución.
 
