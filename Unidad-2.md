@@ -60,7 +60,7 @@ El sistema operativo tiene cinco responsabilidades principales de gestión de al
 
 --
 
-<h4>2.9 Explique la diferencia entre un núcleo monolítico y un micronúcleo.<h4>
+<h4>2.9 Explique la diferencia entre un núcleo monolítico y un micronúcleo.</h4>
 
 <b>Núcleo Monolítico</b>:
 
@@ -72,3 +72,4 @@ El sistema operativo tiene cinco responsabilidades principales de gestión de al
 <h4>2.10 ¿En qué consiste el uso de multihilos y multithreading?</h4>
 
 ---
+<p align=center>[[Unidad 1]] | [[Unidad 3]]</p>
