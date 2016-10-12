@@ -18,6 +18,7 @@
 | :-------------- | :------- |:--------| 
 | 1.0.0  | 03/09/2016  | Información básica.  |
 | 1.1.0  | 22/09/2016  | Se agrego informe TP1.  |
+| 1.2.0  | 12/10/2016  | Se agrego información sobre llamadas a sistema y respuestas a Unidad 1 y 2 libro SO Stalling|
 
 ---
 
