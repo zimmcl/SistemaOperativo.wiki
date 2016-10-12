@@ -1,5 +1,8 @@
 <table>
       <tr>
+          <td align=center>Indice</td>
+      </tr>
+      <tr>
           <td><a href="#Creacion">1. Creación de Procesos</a></td>
       </tr>
       <tr>
@@ -37,6 +40,17 @@ Por lo anterior podemos decir que en el momento de la llamada a <i>fork</i> el p
  * los ficheros son compartidos (heredan el descriptor).
 
 ###<u>clone</u>
+{_falta texto_}
 
 --
 <a name="Ejecucion"><h2>Ejecución de nuevos programas</h2></a>
+`#include <unistd.h>`    
+`int execl (char *path, char *arg0, char *arg1, . . . ,char *argN, char *null)`    
+`int execle (char *path, char *arg0, . . . ,char *argN, char *null, char *envp[])`    
+`int execlp (char *file, char *arg0, char *arg1, . . . ,char *argN, char *null)`    
+`int execv (char *path, char *argv[])`    
+`int execve (char *path, char *argv[], char *envp[])`    
+`int execvp (char *file, char *argv[])`   
+
+<p align="justify">La llamada al sistema <i>exec</i> permite remplazar los segmentos de instrucciones y de datos de usuario por otros nuevos a partir de un archivo ejecutable en disco, con lo que se consigue que un proceso deje de ejecutar instrucciones de un programa y comience a ejecutar instrucciones de un nuevo programa. <i>exec</i> no crea ningún proceso nuevo.</p>   
+<p align="justify">Como el proceso continua activo su segmento de datos del sistema apenas es perturbado, la mayoría de sus atributos permanecen inalterados. En particular, los descriptores de archivos abiertos permanecen abiertos después de un <i>exec</i>. Esto es importante puesto que algunas funciones de la librería C (como printf) utilizan buffers internos para aumentar el rendimiento de la E/S; si un proceso realiza un <i>exec</i> y no se han volcado (sincronizado) antes los buffers internos, los datos de estos buffers se perderán. Por ello es habitual cerrar los descriptores abiertos antes de realizar una llamada al sistema <i>exec</i>.</p>
