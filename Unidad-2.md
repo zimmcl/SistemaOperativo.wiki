@@ -20,5 +20,23 @@
 
 --
 
+<h4>2.4 ¿Qué es un proceso?</h4>
+<p align=justify>Un proceso puede informalmente entenderse como un programa en ejecución. Formalmente un proceso es <i>"Una unidad de actividad que se caracteriza por la ejecución de una secuencia de instrucciones, un estado actual, y un conjunto de recursos del sistema asociados"</i>.</p>
+<p align=justify>Cada proceso tiene su contador de programa, registros y variables, aislados de otros procesos, incluso siendo el mismo programa en ejecución 2 veces. Cuando este último caso sucede, el sistema operativo usa la misma región de memoria de código, debido a que dicho código no cambiará, a menos que se ejecute una versión distinta del programa.
+Los procesos son gestionados por el sistema operativo y están formados por:</p>
+ * Las instrucciones de un programa destinadas a ser ejecutadas por el microprocesador.
+ * Su estado de ejecución en un momento dado, esto es, los valores de los registros de la unidad central de procesamiento para dicho programa.
+ * Su memoria de trabajo (memoria crítica), es decir, la memoria que ha reservado y sus contenidos.
+ * Otra información que permite al sistema operativo su planificación.
+
+<p align=justify>Un proceso se rige en pequeñas porciones, conocidas como páginas, y cada proceso tiene su propia tabla de paginación, fungiendo como una optimización del sistema operativo ante los fallos de página.
+Esta definición varía ligeramente en el caso de sistemas operativos multihilo, donde un proceso consta de uno o más hilos, la memoria de trabajo (compartida por todos los hilos) y la información de planificación. Cada hilo consta de instrucciones y estado de ejecución.</p>
+
+--
+
+<h4>2.5 ¿Cómo utiliza el sistema operativo el contexto de ejecución de un proceso?</h4>
+<p align=justify>El contexto es el mínimo conjunto de datos utilizado por una tarea que debe ser guardado para permitir su interrupción en un momento dado, y una posterior continuación desde el punto en el que fue interrumpida en un momento futuro. El concepto de contexto toma significado con las tareas que se pueden interrumpir, donde al producirse la interrupción el procesador guarda el contexto y procede a ejecutar la rutina de atención a la interrupción.</p>
+
+--
 
 
