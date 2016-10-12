@@ -1,6 +1,6 @@
 <h2 align=center><u>UNIDAD 1</u></h2>
 <p align=justify><i>Un sistema operativo explota los recursos hardware de uno o más procesadores para proporcionar un conjunto de servicios a los usuarios del sistema. El sistema operativo también gestiona la memoria secundaria y los dispositivos de E/S para sus usuarios.</i></p>
---
+---
 
 <h4>1.1 Enumere y defina brevemente los cuatro elementos principales de un computador.</h4>
 Los cuatro elementos estructurales principales son:
@@ -16,6 +16,8 @@ Los cuatro elementos estructurales principales son:
 <p align="center">
 <img src="https://s15.postimg.org/ppnzxcb0b/Componentes_Alto_Nivel.png" width="350" height="350"</p>
 
+--
+
 <h4>1.2 Defina las dos categorías principales de los registros del procesador.</h4>
 
 **Registros visibles para el usuario**. Accesibles por medio del lenguaje máquina ejecutado por el procesador. Los tipos de registros que están normalmente disponibles son:
@@ -27,10 +29,38 @@ Los cuatro elementos estructurales principales son:
  * Registro de instrucción (IR). Contiene la última instrucción leída.
  * Palabra de estado del programa (PSW). Contiene información de estado.
 
+--
+
 <h4>1.3 En términos generales, ¿cuáles son las cuatro acciones distintas que puede especificar una instrucción de máquina?</h4>
 <p align=justify>Un programa que va a ejecutarse en un procesador consta de un conjunto de instrucciones almacenadas en memoria. Al principio de cada ciclo de instrucción, el procesador lee una instrucción de la memoria, el contador de programa almacena la dirección de la siguiente instrucción que se va a leer, la instrucción leída se carga dentro de un registro del procesador conocido como registro de instrucción. La instrucción contiene bits que especifican la acción que debe realizar el procesador. El procesador interpreta la instrucción y lleva a cabo la acción requerida. Estas acciones se dividen en cuatro categorías:</p>
  * <b>Procesador-memoria</b>. Se pueden transferir datos desde el procesador a la memoria o viceversa.
  * <b>Procesador-E/S</b>. Se pueden enviar datos a un dispositivo periférico o recibirlos desde el mismo, transfiriéndolos entre el procesador y un módulo de E/S.
  * <b>Procesamiento de datos</b>. El procesador puede realizar algunas operaciones aritméticas o lógicas sobre los datos.
  * <b>Control</b>. Una instrucción puede especificar que se va a alterar la secuencia de ejecución.
+
+--
+
+<h4>1.4 ¿Qué es una interrupción?</h4>
+<p align=justify>Un mecanismo por el cual otros módulos (memoria y E/S) pueden interrumpir el secuenciamiento normal del procesador. Las interrupciones constituyen una manera de mejorar la utilización del procesador.
+Tipos más comunes de interrupciones:</p>
+ * <b>De programa</b>. Generada por alguna condición que se produce como resultado de la ejecución de una instrucción, tales como un desbordamiento aritmético, una división por cero, intento de ejecutar una instrucción de máquina ilegal, y referencias fuere del espacio de la memoria permitido para un usuario.
+ * <b>Por temporizador</b>. Generada por un temporizador del procesador.
+ * <b>De E/S</b>. Generada por un controlador de E/S para señalar la conclusión normal de una operación o para indicar diversas condiciones de error.
+ * <b>Por fallo del hardware</b>. Generada por un fallo, como un fallo en el suministro de energía o un error de paridad en la memoria. 
+
+<p align=justify>Para tratar las interrupciones, se añade una fase de interrupción al ciclo de instrucción. En la fase de interrupción, el procesador comprueba si se ha producido cualquier interrupción, hecho indicado por la presencia de una señal de interrupción. Si no hay interrupciones pendientes, el procesador continúa con la fase de búsqueda y lee la siguiente instrucción del programa actual. Si está pendiente una interrupción, el procesador suspende la ejecución del programa actual y ejecuta la rutina del manejador de interrupción (la rutina pertenece por lo general al SO). La rutina determina la naturaleza de la interrupción y realiza las acciones que se requieran. Cuando se completa la rutina del manejador de interrupción, el procesador puede reanudar la ejecución del programa de usuario en el punto de la interrupción.</p>
+
+<p align="center">
+<img src="https://s17.postimg.org/3jv9a8p4v/Interrupcion.png" width="500" height="300"</p>
+
+--
+
+<h4>1.5 ¿Cómo se tratan múltiples interrupciones?</h4>
+<p align=justify>Hay dos enfoques para tratar las interrupciones múltiples. El primero es inhabilitar las interrupciones mientras se esté procesando una. Una interrupción inhabilitada quiere decir que el procesador ignorará la señal de interrupción. Si durante este tiempo se produce una interrupción, ésta generalmente quedará pendiente y será comprobada por el procesador después que éste habilite las interrupciones. De este modo, cuando un programa de usuario está ejecutándose y se produce una interrupción, se inhabilitan inmediatamente las interrupciones. Después de terminar la rutina que trata la interrupción, se habilitan las interrupciones antes de reanudar el programa de usuario y el procesador comprueba si se ha producido alguna interrupción adicional. Este enfoque es simple y elegante porque las interrupciones se tratan en un orden estrictamente secuencial. 
+La limitación de este enfoque es que no tiene en cuenta las prioridades relativas o necesidades críticas en tiempo.<p> 
+<p align=justify>Un segundo enfoque es definir prioridades para las interrupciones y permitir que una interrupción de una prioridad más alta pueda interrumpir a la rutina de tratamiento de una interrupción de prioridad más baja.</p>
+
+--
+
+
 
