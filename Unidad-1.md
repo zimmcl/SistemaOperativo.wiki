@@ -85,4 +85,28 @@ Cuanto más grande sea el cache, más tiempo estará el procesador a máxima vel
 
 --
 
+<h4>1.8 Enumere y defina brevemente las tres técnicas para las operaciones de E/S.</h4>
+Hay tres técnicas para llevar a cabo las operaciones de E/S:
+ * <p align=justify><b>E/S programada</b>. Cuando el procesador ejecuta un programa y encuentra una instrucción relacionada con la E/S, ejecuta esa instrucción generando un mandato al módulo de E/S apropiado. El módulo realiza la acción solicitada y fija los bits correspondientes en el registro de estado de E/S, pero no realiza ninguna acción para avisar al procesador. En concreto, no interrumpe al procesador. Por tanto, el procesador debe tomar un papel activo para determinar cuándo se completa la instrucción de E/S, comprobando periódicamente el estado del módulo de E/S hasta que encuentre que se ha completado la operación.</p>
+<p align=justify>La desventaja es que el procesador tiene que esperar mucho tiempo hasta que el módulo de E/S correspondiente esté listo para la recepción o la transmisión de más datos. El procesador, mientras está esperando, debe comprobar repetidamente el estado del módulo. Como resultado, el nivel de rendimiento de todo el sistema se degrada.</p>
+ * <p align=justify><b>E/S dirigida de interrupciones</b>. El procesador genera un mandato de E/S para un módulo y luego continúe realizando algún otro trabajo útil. El módulo de E/S interrumpirá más tarde al procesador para solicitar su servicio cuando esté listo para intercambiar datos con el mismo. El procesador ejecutará la transferencia de datos, y después reanudará el procedimiento previo.</p>
+ * <p align=justify><b>Acceso directo a memoria</b>. Cuando el procesador desea leer o escribir un bloque de datos, genera un mandato al módulo de DMA, enviándole la siguiente información:</p>
+  1. Si se trata de una lectura o de una escritura.
+  2. La dirección del dispositivo de E/S involucrado.
+  3. La posición inicial de memoria en la que se desea leer los datos o donde se quieren escribir.
+  4. El número de palabras que se pretende leer o escribir.
+
+<p align=justify>A continuación, el procesador continúa con otro trabajo. Ha delegado esta operación de E/S al módulo de DMA, que se ocupará de la misma. El módulo DMA transmitirá el bloque completo de datos, hacia la memoria o desde ella sin pasar a través del procesador.</p>
+
+--
+
+<h4>1.9 ¿Cuál es la diferencia entre la proximidad espacial y la temporal?</h4>
+<p align=justify>El principio de proximidad, es un fenómeno según el cual, basándonos en el pasado reciente de un programa podemos predecir con una precisión razonable qué instrucciones y datos utilizará en un futuro próximo.
+Los casos más importantes de proximidad son la proximidad espacial y la proximidad temporal.</p>
+<p align=justify><b>Localidad Temporal</b>: si en un momento una posición de memoria particular es referenciada, entonces es muy probable que la misma ubicación vuelva a ser referenciada en un futuro cercano. Existe proximidad temporal entre las referencias adyacentes a la misma posición de memoria. En este caso es común almacenar una copia de los datos referenciados en caché para lograr un acceso más rápido a ellos.</p>
+<p align=justify><b>Localidad Espacial</b>: si una localización de memoria es referenciada en un momento concreto, es probable que las localizaciones cercanas a ella sean también referenciadas pronto. Existe localidad espacial entre las posiciones de memoria que son referenciadas en momentos cercanos. En este caso es común estimar las posiciones cercanas para que estas tengan un acceso más rápido.</p>
+
+---
+
+
 
