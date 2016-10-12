@@ -39,4 +39,36 @@ Esta definición varía ligeramente en el caso de sistemas operativos multihilo,
 
 --
 
+<h4>2.6 Liste y explique brevemente cinco responsabilidades relacionadas con la gestión de almacenamiento de un sistema operativo típico.</h4>
+El sistema operativo tiene cinco responsabilidades principales de gestión de almacenamiento:
+ * <b>Aislamiento de procesos</b>: el SO debe evitar que los procesos independientes interfieran en la memoria de otro proceso, tanto datos como instrucciones.
+ * <b>Asignación y gestión automática</b>: los procesos deben tener una asignación dinámica de memoria por demanda. El SO debe lograr aumentar la eficiencia, asignando memoria a los trabajos sólo cuando se necesiten.
+ * <b>Soporte a la programación modular</b>: los programadores deben ser capaces de definir módulos de programación y crear, destruir, y alterar el tamaño de los módulos dinámicamente.
+ * <b>Protección y control de acceso</b>: la compartición de memoria, en cualquier nivel de la jerarquía de memoria, permite que un programa direccione un espacio de memoria a otro proceso. El SO debe permitir que varios usuarios puedan acceder de distintas formas a porciones de memoria.
+ * <b>Almacenamiento a largo plazo</b>: se requiere el almacenamiento de la información durante largos periodos de tiempo, después de que el computador se haya apagado.
 
+--
+
+<h4>2.7 Explique la distinción entre una dirección real y una dirección virtual.</h4>
+ * Direcciones físicas: son aquellas que referencian alguna posición en la memoria física.
+ * Direcciones lógicas: son las direcciones utilizadas por los procesos. Sufren una serie de transformaciones, realizadas por el procesador (la MMU), antes de convertirse en direcciones físicas.
+
+--
+
+<h4>2.8 Describa la técnica de planificación round-robin o turno rotativo.</h4>
+<p align=justify>Es un método para ejecutar diferentes procesos de manera concurrente. Para la utilización equitativa de los recursos del equipo, se limita cada proceso a un pequeño período (quantum), y luego suspendiendo este proceso para dar oportunidad a otro proceso y así sucesivamente.</p>
+
+--
+
+<h4>2.9 Explique la diferencia entre un núcleo monolítico y un micronúcleo.<h4>
+
+<b>Núcleo Monolítico</b>:
+
+<b>Microkernel</b>:
+
+
+--
+
+<h4>2.10 ¿En qué consiste el uso de multihilos y multithreading?</h4>
+
+---
