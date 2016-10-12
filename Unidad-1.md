@@ -62,5 +62,27 @@ La limitación de este enfoque es que no tiene en cuenta las prioridades relativ
 
 --
 
+<h4>1.6 ¿Qué características distinguen a los diversos elementos de una jerarquía de memoria?</h4>
+<p align=justify>Hay un compromiso entre las tres características fundamentales de la memoria: <b>costo</b>, <b>capacidad</b> y <b>tiempo de acceso</b>. Se cumplen las siguientes relaciones:</p>
+ * Cuanto menor tiempo de acceso, mayor costo por bit.
+ * Cuanto mayor capacidad, menor costo por bit.
+ * Cuanto mayor capacidad, menor velocidad de acceso.
+
+<p align=justify>La solución consiste en no basarse en un único componente de memoria o en una solo tecnología, sino emplear una jerarquía de memoria. Según se desciende en la jerarquía, ocurre lo siguiente:</p>
+  1. Disminución del coste por bit.   
+  2. Aumento de la capacidad.   
+  3. Aumento del tiempo de acceso.   
+  4. Disminución de la frecuencia de acceso a la memoria por parte del procesador.
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Jerarquia_memoria.png/450px-Jerarquia_memoria.png" width="500" height="400"</p>
+
+--
+
+<h4>1.7 ¿Qué es una memoria cache?</h4>
+<p align=justify>Para mantener a los microprocesadores funcionando a máxima velocidad se inserta una pequeña cantidad de memoria rápida entre la memoria principal lenta y el microprocesador. El objetivo es albergar las instrucciones que se repiten o los datos que se acceden más frecuentemente.
+Cuanto más grande sea el cache, más tiempo estará el procesador a máxima velocidad, pero mayor será el consumo de potencia y de transistores.</p>
+
+--
 
 
