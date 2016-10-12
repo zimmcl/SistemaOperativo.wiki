@@ -3,7 +3,7 @@
           <td><a href="#Creacion">1. Creación de Procesos</a></td>
       </tr>
       <tr>
-          <td>Celda 4</td>
+          <td><a href="#Ejecucion">2. Ejecución de nuevos programas</a></td>
       </tr>
 </table>
 
@@ -36,4 +36,7 @@ Por lo anterior podemos decir que en el momento de la llamada a <i>fork</i> el p
  * las variables son independientes (padre e hijo tienen distintas memorias).
  * los ficheros son compartidos (heredan el descriptor).
 
+###<u>clone</u>
 
+--
+<a name="Ejecucion"><h2>Ejecución de nuevos programas</h2></a>
