@@ -54,3 +54,26 @@ Por lo anterior podemos decir que en el momento de la llamada a <i>fork</i> el p
 
 <p align="justify">La llamada al sistema <i>exec</i> permite remplazar los segmentos de instrucciones y de datos de usuario por otros nuevos a partir de un archivo ejecutable en disco, con lo que se consigue que un proceso deje de ejecutar instrucciones de un programa y comience a ejecutar instrucciones de un nuevo programa. <i>exec</i> no crea ningún proceso nuevo.</p>   
 <p align="justify">Como el proceso continua activo su segmento de datos del sistema apenas es perturbado, la mayoría de sus atributos permanecen inalterados. En particular, los descriptores de archivos abiertos permanecen abiertos después de un <i>exec</i>. Esto es importante puesto que algunas funciones de la librería C (como printf) utilizan buffers internos para aumentar el rendimiento de la E/S; si un proceso realiza un <i>exec</i> y no se han volcado (sincronizado) antes los buffers internos, los datos de estos buffers se perderán. Por ello es habitual cerrar los descriptores abiertos antes de realizar una llamada al sistema <i>exec</i>.</p>
+
+Descripción de los argumentos:
+
+|Argumento|Descripción|
+|:--|:--|
+|path, file|Nombre del nuevo programa a ejecutar con su trayectoria. Ej: "/bin/cp".    <p align=justify>Las versiones de exec que utilizan file en lugar de path utilizan la variable de entorno PATH para localizar el programa a ejecutar, por lo que en esos casos no es necesario especificar la trayectoria al programa si este se encuentra en alguno de los directorios especificados en PATH</p>|
+|arg0|<p align=justify>Primer argumento del programa. Por convención suele asignarse el nombre del programa sin la trayectoria. Ejemplo: "cp"</p>|
+|arg1 ... argN|Conjunto de parámetros que recibe el programa para su ejecución.|
+|argv|<p align=justify>Matriz de punteros a cadenas de caracteres. Estas cadenas de caracteres constituyen la lista de argumentos disponibles para el nuevo programa. El último de los punteros debe ser NULL. Por convención, este array debe contener al menos un elemento (nombre del programa).</p>|
+|argp|<p align=justify>Matriz de punteros a cadenas de caracteres. Estas cadenas de caracteres constituyen el entorno de ejecución del nuevo programa.</p>|
+
+Tabla comparativa de las diferentes versiones de exec:
+
+|Versión|Formato de argumentos|Paso del entorno|PATH|
+|:--|:--|:--|:--|
+|execl|lista|automático|no|
+|execv|array|automático|no|
+|execle|lista|manual|no|
+|execve|array|manual|no|
+|execlp|lista|automático|si|
+|exevp|array|automático|si|
+
+---
