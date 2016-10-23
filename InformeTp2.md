@@ -19,5 +19,6 @@ Luego se procedió con la detección y ejecucción de los comandos <code>built-i
 
 <p align=justify>Como siguiente paso, se creó una función <code>read_input(char* argv[], char* cadena)</code> que dado un comando, lo parsea y guarda sus argumentos que posteriormente serán utilizados para la ejecución. Para parsear los argumentos, se dividió el comando ingresado en espacios, y se guardo cada uno de estos argumentos en la variable <code>argv[]</code> y la cantidad de argumentos presentes en un valor retornado por la función.</p>
 
-
+<p align=justify>Una vez realizado el parseo de argumentos, necesitamos ejecutuar los comandos.
+Los comandos pueden ser rutas <b>absolutas</b>, <b>relativas</b>, o rutas que necesitemos encontrar en la variable de entorno <code>PATH</code>. Si el comando que se encuentra en <code>argv[0]</code> es una ruta absoluta, no necesitamos hacer nada. Si, en cambio, es una ruta relativa, la convertimos en una ruta absoluta. Si no se especificó ninguna ruta, debemos ver si podemos encontrar el comando en una de las rutas contenidas en la variable PATH. Para ello, obtenemos el contenido de dicha variable con la función <code>get_path_entries(char* path[])</code>, donde se parsea la cadena de caracteres que nos devolvió función <code>getenv("PATH")</code>, dividiendola en <code>:</code> y guardando cada ruta en <code>path[]</code> y la cantidad de rutas es un valor retornado por dicha función. Luego concatenamos cada ruta con el comando y comprobando si se puede acceder al archivo en esa ruta.</p>  
 
