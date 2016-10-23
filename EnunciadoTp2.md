@@ -76,7 +76,7 @@ Este ejemplo nos muestra el lio que se puede armar.</p>
 >[juan@hal juan]$ yes "HOLA" & yes "CHAU" &   
 ... ud. acaba de perder el control de esa shell ...   
 
-###Ejercicios | [Respuestas]()
+###Ejercicios | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#B">Respuestas</a>
 
 1. Investiguen cuales son los comandos internos para manejo de procesos en background de bash.
 2. En el ejemplo de arriba el operador '&' funciona como operador de composición paralela. Hay un operador de composición secuencial en Bourne shell. ¿Cuál es?
@@ -105,7 +105,7 @@ Como ejemplo podemos recolectar estadísticas sobre un header del código fuente
 [juan@deepblue juan]$ forest3d -n 0.3 > n0.3.out &   
 [juan@deepblue juan]$ tail -f n0.2.out n0.3.out   
 
-###Ejercicios | [Respuestas]()
+###Ejercicios | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#C">Respuestas</a>
 
 1. Las corrientes estandar stdout y stderr están dirigidas ambas a la consola. ¿Cómo podemos utilizar los opeardores de redirección para separarlas?
 2. De más ejemplos de como usar la redireccion de entrada? Tenga cuidado que muchos programas deshabilitan la posibilidad de redirigir la entrada estandar a otra cosa que no sea una terminal.
@@ -122,7 +122,7 @@ Estos ejemplos cuentan cuantas veces Juan ingresó al sistema, los pids (process
 [juan@hal juan]$ ps aux | grep mozilla-bin   
 [juan@hal juan]$ grep bash /etc/passwd | cut -d ":" -f 1 | sort -r   
 
-###Ejercicio | [Respuestas]()
+###Ejercicio | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#D">Respuestas</a>
 
 1. Los pipes existen en el filesystem mientras dura el comando. ¿Dónde se encuentran y que
 atributos tiene?
