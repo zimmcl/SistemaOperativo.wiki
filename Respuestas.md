@@ -1,3 +1,4 @@
+<a name="A"></a>
 ###Operación Básica
 
 1. ¿Cómo ejecutamos un archivo que se llama exactamente como un builtin?
@@ -19,6 +20,7 @@
 
 --
 
+<a name="B"></a>
 ###Procesos en Segundo Plano
 
 1. Investiguen cuales son los comandos internos para manejo de procesos en background de bash.
@@ -48,14 +50,19 @@ En total se imprimen 8 “a”.
 
 --
 
+<a name="C"></a>
 ###Redirección de la Entrada/Salida
 
 1. Las corrientes estandar stdout y stderr están dirigidas ambas a la consola. ¿Cómo podemos utilizar los opeardores de redirección para separarlas?
+
 2. De más ejemplos de como usar la redireccion de entrada? Tenga cuidado que muchos programas deshabilitan la posibilidad de redirigir la entrada estandar a otra cosa que no sea una terminal.
 
 --
 
+<a name="D"></a>
 ###Tuberías (pipes)
 
 1. Los pipes existen en el filesystem mientras dura el comando. ¿Dónde se encuentran y que
 atributos tiene?
+
+---
