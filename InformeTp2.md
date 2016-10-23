@@ -38,6 +38,8 @@ Todo esto se lleva a cabo en la función <code>search_File_Dir(char* arch, char*
 >**Concurrencia con `&`**  
 >![](https://s17.postimg.org/ecvonuyu7/ampersan.jpg)
 
+--
+
 ### Parte C
 <p align=justify>Como primera instancia se comenzó identificando que los comandos ingresados eran comandos con pipe o con algún re-direccionamiento de entrada o salida. Para esto, se dividió el comando en <code>|</code>, <code>></code> o <code><</code>, y si la división era exitosa, estábamos frente a alguno de los 3 casos.</p>
 
@@ -49,5 +51,11 @@ Todo esto se lleva a cabo en la función <code>search_File_Dir(char* arch, char*
 <p align=justify>Si el comando contiene un <code>></code>, esto quiere decir que la salida del comando anterior al símbolo <code>></code>, va a parar a un archivo, cuyo nombre esta después de dicho símbolo.</p>
 
 >**Redireccionamiento `>`**  
->![]()
+>![](https://s14.postimg.org/tplyi3mpd/derecha.jpg)
 
+<p align=justify>Por último, si el comando contiene un <code><</code>, esto quiere decir que la entrada del comando anterior al símbolo <code>></code>, va a ser el contenido de un archivo, cuyo nombre esta después de dicho símbolo.</p>
+
+>**Redireccionamiento `<`**  
+>![](https://s17.postimg.org/yxr2owwn3/izquierda.jpg)
+
+---
