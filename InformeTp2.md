@@ -33,3 +33,21 @@ Todo esto se lleva a cabo en la función <code>search_File_Dir(char* arch, char*
 --
 
 ### Parte B
+<p align=justify>Para el desarrollo de esta parte lo único que se tuvo que hacer, es leer los argumentos parseados, y si el último argumento era un ampersand <code>&</code>, se omitía la parte del <code>wait()</code> a la hora de esperar a que el hijo termine. Esto fue implementado en la función <code>background(argV)</code></p>
+
+>**Concurrencia con `&`**  
+>![](https://s17.postimg.org/ecvonuyu7/ampersan.jpg)
+
+### Parte C
+<p align=justify>Como primera instancia se comenzó identificando que los comandos ingresados eran comandos con pipe o con algún re-direccionamiento de entrada o salida. Para esto, se dividió el comando en <code>|</code>, <code>></code> o <code><</code>, y si la división era exitosa, estábamos frente a alguno de los 3 casos.</p>
+
+<p align=justify>Para el caso del pipe <code>|</code>, se implemento la función <code>check_Pipe(char* argv[], char* argv1[], char* argv2[])</code> donde se verifica la existencia de un pipe y en caso de existir, se parsea el comando a cada lado por separado y se guarda sus argumentos en variables diferentes, <code>argv1[]</code> y <code>argv2[]</code>. Luego si el chequeo es exitoso se invoca a la función <code>exec_Pipeline(char* argv1[], char* argv2[], char* paths[])</code> donde se crea un pipe con la función <code>pipe()</code>, y desde el padre, creamos dos hijos, en el primero, redireccionamos la salida al pipe, y ejecutaba la primera parte del comando, mientras que en el segundo, redireccionamos la entrada del pipe y ejecutabamos el segundo comando.</p>
+
+>**Pipe `|`**  
+>![](https://s17.postimg.org/gkamu7j0v/pipe.jpg)
+
+<p align=justify>Si el comando contiene un <code>></code>, esto quiere decir que la salida del comando anterior al símbolo <code>></code>, va a parar a un archivo, cuyo nombre esta después de dicho símbolo.</p>
+
+>**Redireccionamiento `>`**  
+>![]()
+
