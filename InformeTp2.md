@@ -27,4 +27,9 @@ Todo esto se lleva a cabo en la función <code>search_File_Dir(char* arch, char*
 
 <p align=justify>Con esto, ya podemos ejecutar cualquier tipo de comandos, sin importar la cantidad de argumentos, ni el tipo de ruta que se le pasa a la linea de comandos. Por ejemplo, podemos ejecutar tanto <code>date</code> como <code>/bin/date</code> como así tambien parados en el home del usuario, hacer <code>../../bin/date</code> y todas producen el mismo resultado.</p>
 
+>**date**  
+>![](https://s13.postimg.org/ksmx6t813/date.jpg)
 
+--
+
+### Parte B
