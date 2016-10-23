@@ -51,7 +51,7 @@ Sun Aug 31 15:35:02 ART 2010
 
 Todos los comandos ejecutados por bash son el mismo /bin/date.
 
-###Ejercicios | [Respuestas]()
+###Ejercicios | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#A">Respuestas</a>
 
 1. ¿Cómo ejecutamos un archivo que se llama exactamente como un builtin?
 2. ¿Por qué las recomendaciones de seguridad indican que es peligroso tener ./ en PATH al más puro estilo DOS?
