@@ -38,7 +38,7 @@ hugo@marvin:~$
 
 Instalamos el paquete con aptitude install linux-headers-2.6.32-5-686
 
-<p align=justify>Ya tenemos las herramientas necesarias para compilar nuestro módulo. Escribamos ese módulo de ejemplo para probar, este ejemplo esta tomado literalmente de (http://tldp.org/LDP/lkmpg/2.6/html/x121.html)</p>
+<p align=justify>Ya tenemos las herramientas necesarias para compilar nuestro módulo. Escribamos ese módulo de ejemplo para probar, este ejemplo esta tomado literalmente de http://tldp.org/LDP/lkmpg/2.6/html/x121.html</p>
 
 ```C 
 #include <linux/module.h>
@@ -125,43 +125,36 @@ root@marvin:/tmp/aa#
 
 <h3>Manejadores de dispositivos de tipo caracter<h3>
 
-<p align=justify>Las operaciones que se pueden realizar sobre un dispositivo de tipo caracter están definidas por el kernel, así como el nombre de las funciones que implementan estas operaciones ver linux/fs.h. Por ejemplo un manejador tiene que definir una función que lea del dispositivo esa función debe llamarse read según esta definido en fs.h</p>
-<p align=justify>No todos los manejadores deben implementar todas las funciones, por ejemplo un manejador de una placa de video no necesita implementar una función para leer una estructura de directorios (readdir).</p>
+<p align=justify>Las operaciones que se pueden realizar sobre un dispositivo de tipo caracter están definidas por el kernel, así como el nombre de las funciones que implementan estas operaciones ver <i>linux/fs.h</i>. Por ejemplo un manejador tiene que definir una función que lea del dispositivo esa función debe llamarse read según esta definido en <i>fs.h</i></p>
+<p align=justify>No todos los manejadores deben implementar todas las funciones, por ejemplo un manejador de una placa de video no necesita implementar una función para leer una estructura de directorios (<i>readdir</i>).</p>
 
 <h3>Registrando un dispositivo</h3>
 
 Los dispositivos de caracteres son utilizados accediendo a archivos de dispositivo. Estos archivos estan ubicados en /dev
 
-
 ```console
-hugo@marvin:~/docencia/SO1/2011/practicos/módulo$ ls -l /dev total 0
-crw-rw----+ 1 root audio    14,  4 Oct  6 14:24 audio crw------- 1 root root     5,  1 Oct  6 14:25 console
-crw------- 1 root root    10, 62 Oct  6 11:24 cpu_dma_latency crw-rw----+ 1 root audio    14,  3 Oct  6 14:24 dsp
+hugo@marvin:~/docencia/SO1/2011/practicos/módulo$ ls -l /dev 
+total 0
+crw-rw----+ 1 root audio    14,  4 Oct  6 14:24 audio 
+crw------- 1 root root     5,  1 Oct  6 14:25 console
+crw------- 1 root root    10, 62 Oct  6 11:24 cpu_dma_latency 
+crw-rw----+ 1 root audio    14,  3 Oct  6 14:24 dsp
 ```
 
-Agregar un manejador al sistema significa registrarlo con el kernel, al realizar esta operacion el kernel asigna un nro (Major number ) que identifica al manejador, ver
-/proc/devices 
-Para registrar el dispositivo se utiliza la funcion register_chrdev definida en fs.h
+<p align=justify>Agregar un manejador al sistema significa registrarlo con el kernel, al realizar esta operación el kernel asigna un nro (Major number ) que identifica al manejador, ver /proc/devices. 
+Para registrar el dispositivo se utiliza la funcion <b>register_chrdev</b> definida en <i>fs.h</i></p>
 
----
+--
 
-
-
-
-
-Tareas:
-
-–	Escribir un manejador de dispositivos de caracter que cuando se escriba una cadena de caracteres en su archivo de dispositivo tome esa cadena y la “encripte” sumando un entero fijo a cada caracter de la cadena.
-
-–	Cuando se lea del archivo de dispositivo encriptador el manejador entrege la ultima cadena encriptada.
-
-–	Escribir un manejador de dispositivos de caracter que cuando se escriba una cadena de caracteres en su archivo de dispositivo tome esa cadena y la “desecnripte” restando el mismo entero del primer manejador a cada caracter de la cadena.
-
-–	Cuando se lea del archivo de dispositivo desencriptador el manejador entrege la ultima cadena desencriptada.
-
-
+<h3>Tareas:</h3>
+ * Escribir un manejador de dispositivos de caracter que cuando se escriba una cadena de caracteres en su archivo de dispositivo tome esa cadena y la “encripte” sumando un entero fijo a cada caracter de la cadena.
+ * Cuando se lea del archivo de dispositivo encriptador el manejador entrege la ultima cadena encriptada.
+ * Escribir un manejador de dispositivos de caracter que cuando se escriba una cadena de caracteres en su archivo de dispositivo tome esa cadena y la “desecnripte” restando el mismo entero del primer manejador a cada caracter de la cadena.
+ * Cuando se lea del archivo de dispositivo desencriptador el manejador entrege la ultima cadena desencriptada.
 
 NOTA:
 
 Todo lo necesario para resolver este practico se puede encontrar en:
 http://tldp.org/LDP/lkmpg/2.6/html/index.html
+
+---
