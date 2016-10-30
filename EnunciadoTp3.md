@@ -38,7 +38,7 @@ hugo@marvin:~$
 
 Instalamos el paquete con aptitude install linux-headers-2.6.32-5-686
 
-<p align=justify>Ya tenemos las herramientas necesarias para compilar nuestro módulo. Escribamos ese módulo de ejemplo para probar, este ejemplo esta tomado literalmente de http://tldp.org/LDP/lkmpg/2.6/html/x121.html</p>
+Ya tenemos las herramientas necesarias para compilar nuestro módulo. Escribamos ese módulo de ejemplo para probar, este ejemplo esta tomado literalmente de: http://tldp.org/LDP/lkmpg/2.6/html/x121.html
 
 ```C 
 #include <linux/module.h>
