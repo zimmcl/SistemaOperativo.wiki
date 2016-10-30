@@ -87,7 +87,9 @@ hugo@marvin:/tmp/aa$
 
 <p align=justify>Ahora solo resta cargar el módulo y verlo funcionar. Dado que el código que ejecutan los módulos tiene acceso al espacio de memoria del kernel no cualquier usuario puede cargar un módulo en memoria, para cargar nuestro módulo debemos hacerlo como el usuario root.</p>
 
->root@marvin:/tmp/aa# insmod hola.ko
+```console
+root@marvin:/tmp/aa# insmod hola.ko
+```
  
 Ahora veamos si la carga funciono:
 
@@ -105,49 +107,43 @@ vfat uvcvideo         45526    0
 sky2                  33904    0   
 root@marvin:/tmp/aa#   
 ```
+Y veamos nuestro mensaje en el archivo de mensajes del kernel
 
-Y veamos nuestro mensaje en el archivo de mensajes del kernel root@marvin:/tmp/aa# tail -n 1 /var/log/messages
-Sep  9 16:56:27 marvin kernel: [71918.042017] Hola Mundo! 
-Y eso es todo, si ahora descargamos el módulo veremos el mensaje de despedida
-
-
-
-root@marvin:/tmp/aa# rmmod hola root@marvin:/tmp/aa# tail -n 1 /var/log/messages
-Sep  9 16:57:39 marvin kernel: [71990.230281] Adios Mundo Cruel!
-
+```console
+root@marvin:/tmp/aa# tail -n 1 /var/log/messages
+Sep  9 16:56:27 marvin kernel: [71918.042017] Hola Mundo!
 root@marvin:/tmp/aa#
 
+```
+Y eso es todo, si ahora descargamos el módulo veremos el mensaje de despedida
+```console
+root@marvin:/tmp/aa# rmmod hola 
+root@marvin:/tmp/aa# tail -n 1 /var/log/messages
+Sep  9 16:57:39 marvin kernel: [71990.230281] Adios Mundo Cruel!
+root@marvin:/tmp/aa#
+```
 
+<h3>Manejadores de dispositivos de tipo caracter<h3>
 
+<p align=justify>Las operaciones que se pueden realizar sobre un dispositivo de tipo caracter están definidas por el kernel, así como el nombre de las funciones que implementan estas operaciones ver linux/fs.h. Por ejemplo un manejador tiene que definir una función que lea del dispositivo esa función debe llamarse read según esta definido en fs.h</p>
+<p align=justify>No todos los manejadores deben implementar todas las funciones, por ejemplo un manejador de una placa de video no necesita implementar una función para leer una estructura de directorios (readdir).</p>
 
-
-Manejadores de dispositivos de tipo caracter
-
-Las operaciones que se pueden realizar sobre un dispositivo de tipo caracter estan definidas por el kernel asi como el nombre de las funciones que implementan estas operaciones ver linux/fs.h.
-
-Por ejemplo un manejador tiene que definir una funcion que lea del dispositivo esa funcion debe llamarse read segun esta definido en fs.h
-
-
-No todos los manejadores deben implementar todas las funciones, por ejemplo un manejador de una placa de video no necesita implementar una funcion para leer una estructura de directorios (readdir)
-
-
-
-Registrando un dispositivo
+<h3>Registrando un dispositivo</h3>
 
 Los dispositivos de caracteres son utilizados accediendo a archivos de dispositivo. Estos archivos estan ubicados en /dev
 
 
-
+```console
 hugo@marvin:~/docencia/SO1/2011/practicos/módulo$ ls -l /dev total 0
 crw-rw----+ 1 root audio    14,  4 Oct  6 14:24 audio crw------- 1 root root     5,  1 Oct  6 14:25 console
 crw------- 1 root root    10, 62 Oct  6 11:24 cpu_dma_latency crw-rw----+ 1 root audio    14,  3 Oct  6 14:24 dsp
-
+```
 
 Agregar un manejador al sistema significa registrarlo con el kernel, al realizar esta operacion el kernel asigna un nro (Major number ) que identifica al manejador, ver
 /proc/devices 
 Para registrar el dispositivo se utiliza la funcion register_chrdev definida en fs.h
 
-
+---
 
 
 
