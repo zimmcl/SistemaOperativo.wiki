@@ -9,12 +9,16 @@
 <p align="justify">La interfaz más tradicional de un sistema operativo tipo UNIX es el <i>intérprete de línea de comandos</i>.
 Este programa, que se ejecuta en modo usuario, funciona en cualquier UNIX que soporte interface de caracteres y su función es aceptar comandos ingresados por <i>entrada estandar</i> (teclado), parsearlos, ejecutar la órden y mostrar el resultado en la <i>salida estandar</i> (pantalla), para luego volver a repetir el proceso.
 Por defecto UNIX ejecuta un proceso <i>shell</i> cada vez que un usuario interactivo ingresa al sistema. Aunque esto puede ser configurado de otra manera (ver el último campo de cada línea del archivo /etc/passwd), en la mayoría de los casos luego de ingresar nuestro nombre de usuario y contraseña, el proceso que maneja el ingreso de usuarios genera un <i>proceso hijo</i> que ejecuta un shell, con el uid/gid (identificador de usuario y grupo) correspondiente al usuario. En este momento la pantalla se suele presentar de la siguiente manera:</p> 
-  
-> [juan@hal juan]$   
+
+```console  
+[juan@hal juan]:$   
+```
 
 <p align="justify">Después de este texto inicial llamado <i>prompt</i>, que contiene información de entorno como por ejemplo el nombre del usuario, el nombre del host y el último tramo del directorio corriente, el shell espera datos a través de la stdin que normalmente se asocia al dispositivo teclado. Podemos escribir el comando que deseamos que el shell ejecute, e iniciar la ejecución ingresando el caracter NEWLINE '\n' generalmente asociado con la tecla Enter o Return.</p>   
 
->[juan@hal juan]$ sleep 10   
+```console
+[juan@hal juan]:$ sleep 10   
+```
 
 Hará que el shell ejecute un proceso con el programa binario que se encuentra en /bin/sleep, pasándole el argumento "10".
 
@@ -37,17 +41,19 @@ y ejecutar el archivo comando, relativo al camino actual (ver comando pwd).
 Otro mecanismo entra en juego cuando el comando no comienza con un delimitador de camino absoluto o relativo. La variable de entorno PATH, que puede ser leida con el comando env o con echo $PATH, sirve de secuencia de caminos absolutos o relativos, separados por ':' que serán prefijados a cada commando hasta encontrar un archivo que pueda ser leído y ejecutado.   
 Usemos el archivo ejecutable /bin/date que nos proporciona la fecha y hora del sistema para ejemplificar los mecanismos de camino absoluto, relativo y secuencia PATH.</p>   
 
->[juan@hal juan]$ /bin/date   
+```console
+[juan@hal juan]:$ /bin/date   
 Sun Aug 31 15:33:22 ART 2010   
-[juan@hal juan]$ cd /usr   
-[juan@hal /usr]$ ../bin/date   
+[juan@hal juan]:$ cd /usr   
+[juan@hal /usr]:$ ../bin/date   
 Sun Aug 31 15:33:57 ART 2010   
-[juan@hal /usr]$ cd /   
-[juan@hal /]$ bin/date   
+[juan@hal /usr]:$ cd /   
+[juan@hal /]:$ bin/date   
 Sun Aug 31 15:34:24 ART 2010   
-[juan@hal /]$ cd ~   
-[juan@hal juan]$ date   
+[juan@hal /]:$ cd ~   
+[juan@hal juan]:$ date   
 Sun Aug 31 15:35:02 ART 2010      
+```
 
 Todos los comandos ejecutados por bash son el mismo /bin/date.
 
@@ -73,7 +79,9 @@ Esta característica resulta muy útil cuando nuestro kernel esta corriendo sobr
 <p align="justify">Existe un problema con los procesos hijos en <i>background</i>, la entrada y salida estandar se comparten entre todos, con lo cual tendremos salidas de pantalla entrelazadas y las entradas por teclado serán no deterministicamente asignadas a alguno de los procesos que están corriendo.   
 Este ejemplo nos muestra el lio que se puede armar.</p>   
 
->[juan@hal juan]$ yes "HOLA" & yes "CHAU" &   
+```console
+[juan@hal juan]:$ yes "HOLA" & yes "CHAU" & 
+```  
 ... ud. acaba de perder el control de esa shell ...   
 
 ###Ejercicios | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#B">Respuestas</a>
@@ -97,13 +105,17 @@ un < y un nombre de archivo. Este archivo reemplazará el flujo estandar de entr
 Similarmente podemos redefinir el file descriptor de stdout con > y un nombre de archivo al final del comando, para indicar que toda la salida estandar del comando se acumule en dicho archivo.   
 Como ejemplo podemos recolectar estadísticas sobre un header del código fuente del kernel y ponerlo en un archivo de estadísticas.</p>   
 
->[juan@hal juan]$ wc < kernel.h > kernel.h.stats
+```console
+[juan@hal juan]:$ wc < kernel.h > kernel.h.stats
 
+```
 <p align="justify">O, si nuestros programas generan sus resultados en pantalla, podemos ejecutarlos concurrentemente y mantener sus salidas separadas, mientras las monitoreamos con el comando tail.</p>   
 
->[juan@deepblue juan]$ forest3d -n 0.2 > n0.2.out &   
-[juan@deepblue juan]$ forest3d -n 0.3 > n0.3.out &   
-[juan@deepblue juan]$ tail -f n0.2.out n0.3.out   
+```console
+[juan@deepblue juan]:$ forest3d -n 0.2 > n0.2.out &   
+[juan@deepblue juan]:$ forest3d -n 0.3 > n0.3.out &   
+[juan@deepblue juan]:$ tail -f n0.2.out n0.3.out   
+```
 
 ###Ejercicios | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#C">Respuestas</a>
 
@@ -118,9 +130,11 @@ El shell provee la funcionalidad de un pipe a través del operador |, denominado
 Las tuberías se pueden componer secuencialmente para generar una <i>linea de producción de datos</i>, el cual es un estilo arquitectural denominado <i>pipes&filters</i>.
 Estos ejemplos cuentan cuantas veces Juan ingresó al sistema, los pids (process identifiers) de todos los mozillas, y el listado ordenado de mayor a menor de todos los usuarios del sistema que tienen bash.</p>   
 
->[juan@hal juan]$ last juan | wc -l   
-[juan@hal juan]$ ps aux | grep mozilla-bin   
-[juan@hal juan]$ grep bash /etc/passwd | cut -d ":" -f 1 | sort -r   
+```console
+[juan@hal juan]:$ last juan | wc -l   
+[juan@hal juan]:$ ps aux | grep mozilla-bin   
+[juan@hal juan]:$ grep bash /etc/passwd | cut -d ":" -f 1 | sort -r   
+```
 
 ###Ejercicio | <a href="https://github.com/zimmcl/SistemaOperativo/wiki/Respuestas#D">Respuestas</a>
 
