@@ -29,33 +29,21 @@ Buscar información acerca estructura del directorio ​ /proc​ , y averiguar 
 + Cuántos procesos se crearon desde que inició el sistema. 
  
 Ejemplo:
- 
+```console
 Type: GenuineIntel
- 
 Model: Intel(R) Xeon(TM) CPU 2.40GHz
- 
 Kernel: 2.4.18­custom.1.3 
-
 UpTime: 1D 5:32:47.43
- 
 UserTime: 1:49.9 
-
 SysTime: 6:55.32
- 
 IdleTime: 1D 5:24:03.02 
-
 TotalMem: 922587136
- 
 FreeMem: 15532032 
-
 Nmbr of FS: 29 
-
 Disk: 667810 
-
 Context: 16336100 
-
 Processes: 18224 
-
+```
 --
 ###Parte B 
 
@@ -89,40 +77,26 @@ La tercera parte involucra imprimir todo lo de las versiones anteriores, pero cu
 + Lista de los promedios de carga de 1 minuto. 
  
 Asi por ejemplo ksamp ­l 2 100 mostrará el promedio de carga de 1 minuto por 100 segundos tomando muestras en intervalos de 2 segundos. El comando ksamp ­l a b , lee los datos indicados arriba (peticiones de disco, cantidades de memoria, promedios de carga) de /proc, y los imprime repetidamente cada a segundos; esto se repite hasta que hayan pasado b segundos. Por ejemplo: 
- 
-$ ksamp ­l 5 15
- 
+
+```console
+so2016@hal:$ ksamp ­l 5 15
 Peticiones a disco: 12345
- 
 Memoria disponible / total: 1000000 / 8000000
- 
 Promedio de carga en el último minuto: 0.88
- 
 [Pausa de 5 segundos]
- 
 Peticiones a disco: 12348
- 
 Memoria disponible / total: 2000000 / 8000000
- 
 Promedio de carga en el último minuto: 0.82
- 
 [Pausa de 5 segundos]
- 
 Peticiones a disco: 12645
- 
 Memoria disponible / total: 500000 / 8000000
- 
 Promedio de carga en el último minuto: 0.98 
-
 [Pausa de 5 segundos] 
-
 Peticiones a disco: 99995
- 
 Memoria disponible / total: 300000 / 8000000
- 
 Promedio de carga en el último minuto: 1.07
- 
-[so2016@hal so2016]$ 
+so2016@hal:$
+```
  
 <p align="justify">En particular noten que el promedio de carga de un minuto es un valor que el sistema provee ya calculado, no es algo que ustedes tengan que calcular. 
 Notar que cada opción incluye a la otra, por lo que ksamp ­s ­l 2 100 no debería ser aceptado y en tales casos resulta útil imprimir por la salida estándar un resumen de las opciones aceptadas.</p> 
