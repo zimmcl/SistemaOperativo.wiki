@@ -26,8 +26,8 @@ Hará que el shell ejecute un proceso con el programa binario que se encuentra e
 
 <p align="justify">La sintáxis básica del intérprete de comandos más usual de UNIX, conocido como Bourne shell (Bourne again shell - bash, en Linux) es la siguiente,   
 <code>comando argumento1 argumento2 ...</code>   
-donde el comando y los argumentos son secuencias de caracteres separados por uno o más espacios. La semántica dice que al presionar Enter el shell buscará el comando dentro de los <i>comandos internos</i> y si no lo encuentra tratará de buscar un archivo ejecutable con ese nombre, siguiendo las reglas de caminode UNIX o componiendo el comando a la secuencia de la <i>variable de entorno</i> PATH, para luego crear un <i>proceso hijo</i> que cargará y ejecutará el contenido de ese archivo con los argumentos correspondientes.   
-Los <i>comandos internos</i> son manejados directamente por el shell, sin requerir de ningún archivo externo.
+donde el comando y los argumentos son secuencias de caracteres separados por uno o más espacios. La semántica dice que al presionar Enter el shell buscará el comando dentro de los <i>comandos internos</i> y si no lo encuentra tratará de buscar un archivo ejecutable con ese nombre, siguiendo las reglas de caminode UNIX o componiendo el comando a la secuencia de la <i>variable de entorno</i> PATH, para luego crear un <i>proceso hijo</i> que cargará y ejecutará el contenido de ese archivo con los argumentos correspondientes.</p>   
+<p align="justify">Los <i>comandos internos</i> son manejados directamente por el shell, sin requerir de ningún archivo externo.
 Un ejemplo es el comando de cambio de directorio cd, el cual no se encuentra como archivo ejecutable en ningún lugar del árbol de directorio (el comando find /bin /sbin /usr/bin /usr/sbin -perm +400 -type f -name cd no devuelve nada). Con man bash-builtins obtenemos una lista de todos los comandos internos implementados en bash.   
 Si el comando no es un <i>builtin</i>, el shell deberá buscar un archivo dentro de su sistema de archivos, cargarlo y ejecutarlo pasándole los argumentos. El problema principal es dónde buscar este archivo.</p>
 Existen tres formas:
