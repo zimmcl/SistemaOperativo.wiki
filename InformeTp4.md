@@ -1,0 +1,4 @@
+## Introducción
+Malloc es la función para alojar bloques de memoria en un programa C.   
+<p align=justify>Codificamos un malloc básico para entender los conceptos subyacentes, que pueden ser útiles para entender como es manejada la memoria.
+Cada proceso tiene su espacio de dirección virtual traducida dinamicamente en dirección física. Este espacio esta dividido en varias partes, algo para el código, una pila donde se guardan los datos locales y volátiles, algo de espacio para las constantes y las variables globales y un espacio desorganizado para los datos del programa llamado <code><b>the heap</b></code>; este es un espacio continuo de memoria con 3 limites, un punto de inicio, un limite máximo y un punto final llamado <code><b>break</b></code>. <code><b>El break</b></code> marca el final del espacio de memoria mapeado, esto es, la parte del espacio de direcciones virtuales que tiene correspondencia en la memoria real.</p>
