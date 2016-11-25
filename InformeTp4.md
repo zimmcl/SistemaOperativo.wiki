@@ -281,4 +281,19 @@ Bloques de memoria alocada:
 |        3 |      252 |       No |  0x13ed12c |  0x13ed19c |      (nil) |
 +----------+----------+----------+------------+------------+------------+
 ```
+Alocamos memoria mayor al tamaño del bloque libre.
+```console
+Ingrese el tamaño de memoria a alocar: 300
+Desea alocar otro bloque de memoria? Si[1] No[0]: 0
+Bloques de memoria alocada:
++----------+----------+----------+------------+------------+------------+
+| Nº Bloque |  Tamaño |    Libre |   Anterior |     Actual |  Siguiente |
++----------+----------+----------+------------+------------+------------+
+|        0 |       40 |       No |      (nil) |  0x1078000 |  0x1078664 |
+|        1 |      180 |       Si |  0x1078000 |  0x1078664 |  0x107812c |
+|        2 |       72 |       No |  0x1078664 |  0x107812c |  0x107819c |
+|        3 |      252 |       No |  0x107812c |  0x107819c |  0x10782c0 |
+|        4 |      300 |       No |  0x107819c |  0x10782c0 |      (nil) |
++----------+----------+----------+------------+------------+------------+
+```
 ---
