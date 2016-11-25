@@ -176,7 +176,8 @@ struct s_block *fusionar_bloques (struct s_block *block) {
 ### Funcion free
 <p align=justify>Verificamos el puntero y obtenemos el fragmento correspondiente, lo marcamos como libre y lo fusionamos si es posible; también intentamos liberar memoria si estamos al final de la estructura.</p>
 
-```Cvoid free(void *ptr) {
+```C
+void free(void *ptr) {
   /* Controlo que el puntero pasado no sea NULL */
   if (!ptr) {
     return;
