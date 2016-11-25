@@ -214,5 +214,71 @@ void free(void *ptr) {
 
 --
 
-## APlicación
+## Aplicación
 
+Alocamos 4 bloques
+
+```console
+Ingrese el tamaño de memoria a alocar: 140
+Desea alocar otro bloque de memoria? Si[1] No[0]: 1
+Ingrese el tamaño de memoria a alocar: 80
+Desea alocar otro bloque de memoria? Si[1] No[0]: 1
+Ingrese el tamaño de memoria a alocar: 70
+Desea alocar otro bloque de memoria? Si[1] No[0]: 1
+Ingrese el tamaño de memoria a alocar: 250
+Desea alocar otro bloque de memoria? Si[1] No[0]: 0
+Bloques de memoria alocada:
++----------+----------+----------+------------+------------+------------+
+| Nº Bloque |  Tamaño |    Libre |   Anterior |     Actual |  Siguiente |
++----------+----------+----------+------------+------------+------------+
+|        0 |      140 |       No |      (nil) |  0x192e000 |  0x192e0b4 |
+|        1 |       80 |       No |  0x192e000 |  0x192e0b4 |  0x192e12c |
+|        2 |       72 |       No |  0x192e0b4 |  0x192e12c |  0x192e19c |
+|        3 |      252 |       No |  0x192e12c |  0x192e19c |      (nil) |
++----------+----------+----------+------------+------------+------------+
+```
+
+Liberamos el bloque 0
+```console
+Libero bloques con free():
+Ingrese el N° Bloque a liberar: 0
+Desea liberar otro bloque de memoria? Si[1] No[0]: 0
+Bloques de memoria alocada:
++----------+----------+----------+------------+------------+------------+
+| Nº Bloque |  Tamaño |    Libre |   Anterior |     Actual |  Siguiente |
++----------+----------+----------+------------+------------+------------+
+|        0 |      140 |       Si |      (nil) |  0x13ed000 |  0x13ed0b4 |
+|        1 |       80 |       No |  0x13ed000 |  0x13ed0b4 |  0x13ed12c |
+|        2 |       72 |       No |  0x13ed0b4 |  0x13ed12c |  0x13ed19c |
+|        3 |      252 |       No |  0x13ed12c |  0x13ed19c |      (nil) |
++----------+----------+----------+------------+------------+------------+
+```
+Liberamos el bloque 1. Éste se fusionara con el bloque 0 que esta libre.
+```console
+Libero bloques con free():
+Ingrese el N° Bloque a liberar: 1
+Desea liberar otro bloque de memoria? Si[1] No[0]: 0
+Bloques de memoria alocada:
++----------+----------+----------+------------+------------+------------+
+| Nº Bloque |  Tamaño |    Libre |   Anterior |     Actual |  Siguiente |
++----------+----------+----------+------------+------------+------------+
+|        0 |      260 |       Si |      (nil) |  0x13ed000 |  0x13ed12c |
+|        1 |       72 |       No |  0x13ed000 |  0x13ed12c |  0x13ed19c |
+|        2 |      252 |       No |  0x13ed12c |  0x13ed19c |      (nil) |
++----------+----------+----------+------------+------------+------------+
+```
+Alocamos un espacio de 40. El bloque 0 se dividirá en dos bloques.
+```console
+Ingrese el tamaño de memoria a alocar: 40
+Desea alocar otro bloque de memoria? Si[1] No[0]: 0
+Bloques de memoria alocada:
++----------+----------+----------+------------+------------+------------+
+| Nº Bloque |  Tamaño |    Libre |   Anterior |     Actual |  Siguiente |
++----------+----------+----------+------------+------------+------------+
+|        0 |       40 |       No |      (nil) |  0x13ed000 |  0x13ed664 |
+|        1 |      180 |       Si |  0x13ed000 |  0x13ed664 |  0x13ed12c |
+|        2 |       72 |       No |  0x13ed664 |  0x13ed12c |  0x13ed19c |
+|        3 |      252 |       No |  0x13ed12c |  0x13ed19c |      (nil) |
++----------+----------+----------+------------+------------+------------+
+```
+---
