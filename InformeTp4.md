@@ -211,3 +211,8 @@ void free(void *ptr) {
 }
 
 ```
+
+--
+
+## APlicación
+
