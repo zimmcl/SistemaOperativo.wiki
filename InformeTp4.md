@@ -199,8 +199,13 @@ void free(void *ptr) {
   } else {
     /* Se llego al final de la lista */
     if (block->prev) {
-      /* Pongo al último bloque como libre */
-      block->free = 1;
+    	/* Libera el final de la estructura*/
+    	block->prev->next = NULL;
+    }else
+    {
+    	/* No hay mas bloques*/
+    	base = NULL;
+    	brk(block);
     }
   }
 }
