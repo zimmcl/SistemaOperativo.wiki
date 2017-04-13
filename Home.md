@@ -14,7 +14,9 @@
 |  |   |  |
 
 ---
+
 <H4 align=center>Historial de revisiones de la WIKI</H4>
+
 |<p align=center>Versión</p>|<p align=center>Fecha</p>|<p align=center>Cambio</p>|
 | :-------------- | :------- |:--------| 
 | 1.0.0  | 03/09/2016  | Información básica.  |
