@@ -1,21 +1,21 @@
 <h1 align="center">Lab1: Observando el Comportamiento de Linux (2016)</h1> 
  
-##Objetivos
+<h2>Objetivos</h2>
  
 <p align="justify">Iniciar los laboratorios con un proyecto sencillo, donde se muestre como a través del sistema de archivos virtual ​ /proc ​ de Linux, podemos inspeccionar información interna del kernel. Se deberá generar la utilidad ​ ksamp ​ que muestra de diversas formas algún subconjunto de la información disponible en ​ /proc​ .</p>
 
---
-##Introducción
+
+<h2>Introducción</h2>
  
 <p align="justify">Podemos pensar el ​ kernel de Linux​  como una colección de funciones y estructuras de datos. Estas estructuras de datos (o variables de kernel) contienen la visión del kernel respecto al estado del sistema, donde cada interrupción, cada llamada al sistema, cada fallo de protección hacen que este estado cambie. 
 Inspeccionando las variables del kernel podemos obtener información relevante a los procesos, interrupciones, dispositivos, sistemas de archivos, capacidades del hardware, etc. 
 Muchas variables conforman el estado del kernel y estas pueden estar alojadas de manera estática o dinámica en un stack frame de la memoria del kernel. Dado que el kernel de Linux es un programa "C" de ​ código abierto​ , es posible inspeccionar el código fuente y encontrar algunos ejemplos relevantes de estas variables. Por ejemplo, en kernels 2.4.x, xtime definido en include/linux/sched.h que mantiene la hora del sistema, la estructura task_struct definida en include/linux/sched.h que contiene la descripción completa de un proceso, o los valores nr_threads y nr_running definidos en kernel/fork.c los cuales indican cuantos procesos existen y cuántos de estos están corriendo. 
 El código fuente de Linux lo podemos encontrar en el directorio /usr/src/linux de la mayoría de las distribuciones, pero también existen páginas donde podemos navegar el código de varias versiones de kernel, como por ejemplo Linux Cross Reference. También existen utilidades para navegación de código local como Source Navigator .</p>
 
---
-##Tareas
+
+<h2>Tareas</h2>
  
-###Parte A
+<h3>Parte A</h3>
  
 Buscar información acerca estructura del directorio ​ /proc​ , y averiguar los siguientes datos, teniendo en cuenta la versión de kernel que está corriendo: 
 + Tipo y modelo de CPU. 
@@ -44,8 +44,8 @@ Disk: 667810
 Context: 16336100 
 Processes: 18224 
 ```
---
-###Parte B 
+
+<h3>Parte B</h3> 
 
 Escriba una versión inicial del ksamp programa que inspeccione las variables del kernel a través del /proc e informe por stdout: 
  
@@ -56,8 +56,8 @@ Escriba una versión inicial del ksamp programa que inspeccione las variables de
  
 También se pide incluir una cabecera donde se indique el nombre de la máquina y la fecha y hora actuales.
 
---
-###Parte C
+
+<h3>Parte C</h3>
  
 Escriba una segunda versión del programa que imprima la misma información que la versión por defecto, pero en caso de invocarse con la opción ­s, agrega la siguiente información: 
  
@@ -66,8 +66,8 @@ Escriba una segunda versión del programa que imprima la misma información que 
 + Fecha y hora cuando el sistema fue iniciado. 
 + Número de procesos creados desde el inicio del sistema.
 
---
-###Parte D
+
+<h3>Parte D</h3>
  
 La tercera parte involucra imprimir todo lo de las versiones anteriores, pero cuando se invoca con la opción ­l interval duration imprime además: 
  
@@ -101,8 +101,8 @@ so2016@hal:$
 <p align="justify">En particular noten que el promedio de carga de un minuto es un valor que el sistema provee ya calculado, no es algo que ustedes tengan que calcular. 
 Notar que cada opción incluye a la otra, por lo que ksamp ­s ­l 2 100 no debería ser aceptado y en tales casos resulta útil imprimir por la salida estándar un resumen de las opciones aceptadas.</p> 
 
---
-##Cómo atacar los problemas
+
+<h2>Cómo atacar los problemas<h2>
  
 <p align="justify">Se recomienda utilizar el libro ​ Advanced Linux Programming. Para este práctico, en particular el capítulo 7: “The /proc File System.” 
 La página del manual de Linux man 5 proc contiene suficiente información al respecto, también se pueden ver artículos de The Official Red Hat Linux Reference Guide en su capítulo “The /proc Filesystem” . En general basta con realizar una búsqueda de "/proc filesystem" en cualquier buscador de la Web para encontrar información en cualquier idioma.</p>
@@ -138,8 +138,8 @@ Funciones como `atoi` y sus relacionadas pueden ser útiles. También resulta ú
  
 Cuando se necesite realizar las muestra del promedio de carga de 1 minuto, puede ser útil la función `sleep` que duerme un proceso por un intervalo determinado de tiempo.
 
---
-##Qué se debe Entregar
+
+<h2>Qué se debe Entregar</h2>
 
 + Código comentado (funcionando bajo las especificaciones dadas y bajo cualquier caso de test de parámetros de entrada). 
 + Utilizar flags Wall y Pedantic para compilar el proyecto. 
@@ -149,8 +149,9 @@ Cuando se necesite realizar las muestra del promedio de carga de 1 minuto, puede
 + Utilizar Makefile.  
 + Informe del desarrollo del proyecto.
 
---
-##Tips 
+
+<h2>Tips</h2> 
+
 No intenten hacer todo de golpe, vayan de a partes, y sobre todo discutan, analicen y trabajen en ideas de forma grupal. Una hora pensando en papel libremente suele ahorrar muchos problemas en el momento de codificar. 
 Utilicen debuggers de línea de comandos como gdb o interfaces gráficas para estos como ddd. También pueden realizar compilación condicional para hacer debugging de la siguiente manera: 
 
@@ -173,8 +174,8 @@ Para comentar el código pueden utilizar Doxygen (​ www.doxygen.org​ ). Desd
  
 Para el desarrollo del informe se puede generar un archivo README, utilizando el lenguaje de marcado ligero Markdown.
 
--- 
-##Tareas Adicionales
+ 
+<h2>Tareas Adicionales</h2>
  
 Se pueden realizar las siguientes mejoras: 
  
